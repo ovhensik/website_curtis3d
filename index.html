@@ -320,6 +320,12 @@
             }
         }
 
+        @media (max-height: 1440px) and (min-width: 701px) {
+            .toys-collectibles-gallery img {
+                height: min(34vh, 480px);
+            }
+        }
+
         @media (max-width: 700px) {
             h1 {
                 font-size: clamp(2.5rem, 13.5vw, 4em);
@@ -365,7 +371,7 @@
                 height: min(34vh, 300px);
             }
 
-            .toys-collectibles-gallery .clothing-image-button:last-child {
+            .toys-collectibles-gallery .clothing-image-button:last-child:nth-child(odd) {
                 grid-column: 1 / -1;
                 width: 50%;
                 justify-self: center;
@@ -454,7 +460,7 @@
             }
 
             .toys-collectibles-gallery img {
-                height: min(58vh, 1100px);
+                height: min(34vh, 720px);
             }
 
             .commercial-beauty-gallery img {
@@ -463,6 +469,12 @@
 
             .igaming-gallery img {
                 height: min(31vh, 480px);
+            }
+        }
+
+        @media (max-height: 1080px) and (min-width: 701px) {
+            .toys-collectibles-gallery {
+                width: min(1100px, 95vw);
             }
         }
     </style>
@@ -543,6 +555,21 @@
                 </button>
                 <button class="clothing-image-button" type="button">
                     <img src="venom_upscale.png" alt="Venom collectible figure in Marvel collector packaging">
+                </button>
+                <button class="clothing-image-button" type="button">
+                    <img src="hatsune_01_upscale.png" alt="Hatsune Miku collectible figure in Fortnite Series packaging">
+                </button>
+                <button class="clothing-image-button" type="button">
+                    <img src="nightmare_01_upscale.png" alt="Jack Skellington collectible figure in The Nightmare Before Christmas packaging">
+                </button>
+                <button class="clothing-image-button" type="button">
+                    <img src="nightmare_02_upscale.png" alt="Oogie Boogie collectible figure in The Nightmare Before Christmas packaging">
+                </button>
+                <button class="clothing-image-button" type="button">
+                    <img src="pikachu_upscale.png" alt="Pikachu collectible figures in Pokémon collector packaging">
+                </button>
+                <button class="clothing-image-button" type="button">
+                    <img src="yorha_upscale.png" alt="2B collectible figure from NieR:Automata in collector packaging">
                 </button>
             </div>
         </section>
