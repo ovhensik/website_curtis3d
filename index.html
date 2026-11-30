@@ -144,6 +144,35 @@
             object-fit: contain;
         }
 
+        .toy-design-gallery {
+            display: grid;
+            grid-template-columns: minmax(0, 2.06fr) minmax(0, 1fr);
+            gap: 16px;
+            width: min(1388px, 95vw);
+            height: min(62vh, 840px);
+        }
+
+        .toy-design-gallery > .toy-design-promo {
+            height: 100%;
+        }
+
+        .toy-design-supporting-gallery {
+            display: grid;
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            align-self: center;
+            gap: 16px;
+            width: 100%;
+            max-height: 100%;
+            aspect-ratio: 0.866 / 1;
+        }
+
+        .toy-design-gallery img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
         .igaming-gallery {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -377,6 +406,18 @@
                 justify-self: center;
             }
 
+            .toy-design-gallery {
+                grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+                gap: 8px;
+                width: 95vw;
+                height: min(30vh, 220px);
+            }
+
+            .toy-design-supporting-gallery {
+                gap: 8px;
+                aspect-ratio: 0.87 / 1;
+            }
+
             .igaming-gallery {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 8px;
@@ -453,6 +494,11 @@
 
             .commercial-beauty-gallery {
                 width: min(2700px, 90vw);
+            }
+
+            .toy-design-gallery {
+                width: min(2800px, 90vw);
+                height: min(68vh, 1200px);
             }
 
             .toys-collectibles-gallery {
@@ -536,6 +582,24 @@
                 </video>
             </div>
         </section>
+        <section id="toy-design-section" class="page-section toy-design-section" aria-labelledby="toy-design-title">
+            <h2 id="toy-design-title" class="project-title">Toy Design Concepts</h2>
+            <p class="project-caption">AI-assisted toy design concepts</p>
+            <p class="project-caption project-attribution">Created with local AI models and customized workflows</p>
+            <div class="toy-design-gallery">
+                <button class="clothing-image-button toy-design-promo" type="button">
+                    <img src="warthog_promo.png" alt="Promotional image of a green Warthog vehicle made from building bricks">
+                </button>
+                <div class="toy-design-supporting-gallery">
+                    <button class="clothing-image-button" type="button">
+                        <img src="warthog_instructional_booklet.png" alt="M12 Warthog LRV final assembly instructional booklet">
+                    </button>
+                    <button class="clothing-image-button" type="button">
+                        <img src="warthog_box.png" alt="UNSC Warthog building set packaging box">
+                    </button>
+                </div>
+            </div>
+        </section>
         <section id="toys-collectibles-section" class="page-section toys-collectibles-section" aria-labelledby="toys-collectibles-title">
             <h2 id="toys-collectibles-title" class="project-title">Toys &amp; Collectibles</h2>
             <p class="project-caption">AI-assisted toy and collectible visualization showcasing custom packaging concepts with existing IP</p>
@@ -607,6 +671,7 @@
         <a class="page-indicator" href="#commercial-beauty-section" aria-label="Commercial Beauty"></a>
         <a class="page-indicator" href="#product-section" aria-label="Product Visualization"></a>
         <a class="page-indicator" href="#jacket-section" aria-label="Fashion &amp; Apparel"></a>
+        <a class="page-indicator" href="#toy-design-section" aria-label="Toy Design Concepts"></a>
         <a class="page-indicator" href="#toys-collectibles-section" aria-label="Toys &amp; Collectibles"></a>
         <a class="page-indicator" href="#igaming-section" aria-label="Gaming &amp; UI"></a>
     </nav>
