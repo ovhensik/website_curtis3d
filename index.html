@@ -122,7 +122,8 @@
             align-items: center;
         }
 
-        .commercial-beauty-gallery img {
+        .commercial-beauty-gallery img,
+        .commercial-beauty-gallery video {
             display: block;
             width: 100%;
             height: min(68vh, 760px);
@@ -248,11 +249,16 @@
             background: transparent;
         }
 
+        .image-dialog [hidden] {
+            display: none;
+        }
+
         .image-dialog::backdrop {
             background: rgba(0, 0, 0, 0.85);
         }
 
-        .image-dialog img {
+        .image-dialog img,
+        .image-dialog video {
             display: block;
             max-width: 100%;
             max-height: 90vh;
@@ -393,7 +399,8 @@
                 grid-column: 1 / -1;
             }
 
-            .commercial-beauty-gallery img {
+            .commercial-beauty-gallery img,
+            .commercial-beauty-gallery video {
                 height: min(34vh, 300px);
             }
 
@@ -474,7 +481,8 @@
                 font-size: clamp(1.1rem, 1.2vh, 1.4rem);
             }
 
-            .image-dialog img {
+            .image-dialog img,
+            .image-dialog video {
                 width: auto;
                 height: min(90vh, 1800px);
                 max-width: 90vw;
@@ -515,7 +523,8 @@
                 height: min(34vh, 720px);
             }
 
-            .commercial-beauty-gallery img {
+            .commercial-beauty-gallery img,
+            .commercial-beauty-gallery video {
                 height: min(72vh, 1350px);
             }
 
@@ -549,15 +558,15 @@
             <p class="project-caption commercial-beauty-caption">AI-assisted beauty and fragrance product concepts</p>
             <p class="project-caption project-attribution">Created with local AI models and customized workflows</p>
             <div class="commercial-beauty-gallery">
-                <button class="clothing-image-button" type="button">
-                    <img src="Krea2_turbo_00040_.png" alt="Glass perfume bottle with a sculpted stopper among pink roses">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Krea2_turbo_00048_.png" alt="Pearlescent perfume bottle on a dark reflective surface with flower petals">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Krea2_turbo_00043_.png" alt="Minimalist perfume bottle on a stone pedestal with flowing fabric">
-                </button>
+                <video autoplay muted loop playsinline preload="metadata" aria-label="Perfume commercial video">
+                    <source src="perfume-beauty-video.mp4" type="video/mp4">
+                </video>
+                <video autoplay muted loop playsinline preload="metadata" aria-label="Pearlescent perfume bottle video">
+                    <source src="pearlescent-perfume-video.mp4" type="video/mp4">
+                </video>
+                <video autoplay muted loop playsinline preload="metadata" aria-label="Minimalist perfume bottle video">
+                    <source src="minimalist-perfume-video.mp4" type="video/mp4">
+                </video>
             </div>
         </section>
         <section id="product-section" class="page-section product-section" aria-labelledby="product-title">
@@ -681,20 +690,43 @@
         <a class="page-indicator" href="#toys-collectibles-section" aria-label="Toys &amp; Collectibles"></a>
         <a class="page-indicator" href="#igaming-section" aria-label="Gaming &amp; UI"></a>
     </nav>
-    <dialog class="image-dialog" aria-label="Enlarged project image">
+    <dialog class="image-dialog" aria-label="Enlarged project media">
         <button class="image-dialog-close" type="button">Close</button>
         <img alt="">
+        <video controls muted loop playsinline preload="metadata" aria-label="Enlarged perfume commercial video" hidden></video>
     </dialog>
     <script>
         const imageDialog = document.querySelector('.image-dialog');
         const enlargedImage = imageDialog.querySelector('img');
+        const enlargedVideo = imageDialog.querySelector('video');
 
         document.querySelectorAll('.clothing-image-button').forEach((button) => {
             button.addEventListener('click', () => {
                 const image = button.querySelector('img.is-active') || button.querySelector('img');
+                enlargedVideo.pause();
+                enlargedVideo.removeAttribute('src');
+                enlargedVideo.load();
+                enlargedVideo.hidden = true;
+                enlargedImage.hidden = false;
                 enlargedImage.src = image.src;
                 enlargedImage.alt = image.alt;
                 imageDialog.showModal();
+            });
+        });
+
+        document.querySelectorAll('.commercial-beauty-gallery video').forEach((video) => {
+            video.addEventListener('click', () => {
+                enlargedImage.hidden = true;
+                enlargedVideo.hidden = false;
+                enlargedVideo.setAttribute('aria-label', video.getAttribute('aria-label'));
+                enlargedVideo.src = video.currentSrc || video.querySelector('source').src;
+                imageDialog.showModal();
+                const playback = enlargedVideo.play();
+                if (playback) {
+                    playback.catch((error) => {
+                        console.error(`Unable to play ${enlargedVideo.getAttribute('aria-label')}.`, error);
+                    });
+                }
             });
         });
 
@@ -749,6 +781,14 @@
 
         imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => {
             imageDialog.close();
+        });
+
+        imageDialog.addEventListener('close', () => {
+            enlargedVideo.pause();
+            enlargedVideo.removeAttribute('src');
+            enlargedVideo.load();
+            enlargedVideo.hidden = true;
+            enlargedImage.hidden = false;
         });
 
         imageDialog.addEventListener('click', (event) => {
