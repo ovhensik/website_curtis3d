@@ -557,13 +557,13 @@
             <h2 id="commercial-beauty-title" class="project-title">Commercial Beauty</h2>
             <p class="project-caption commercial-beauty-caption">AI-assisted beauty and fragrance product concepts</p>
             <div class="commercial-beauty-gallery">
-                <video autoplay muted loop playsinline preload="metadata" aria-label="Perfume commercial video">
+                <video data-autoplay muted loop playsinline preload="none" poster="poster-perfume-beauty.jpg" aria-label="Perfume commercial video">
                     <source src="perfume-beauty-video.mp4" type="video/mp4">
                 </video>
-                <video autoplay muted loop playsinline preload="metadata" aria-label="Pearlescent perfume bottle video">
+                <video data-autoplay muted loop playsinline preload="none" poster="poster-pearlescent-perfume.jpg" aria-label="Pearlescent perfume bottle video">
                     <source src="pearlescent-perfume-video.mp4" type="video/mp4">
                 </video>
-                <video autoplay muted loop playsinline preload="metadata" aria-label="Minimalist perfume bottle video">
+                <video data-autoplay muted loop playsinline preload="none" poster="poster-minimalist-perfume.jpg" aria-label="Minimalist perfume bottle video">
                     <source src="minimalist-perfume-video.mp4" type="video/mp4">
                 </video>
             </div>
@@ -571,7 +571,7 @@
         <section id="product-section" class="page-section product-section" aria-labelledby="product-title">
             <h2 id="product-title" class="project-title">Product Visualization</h2>
             <p class="project-caption">High-energy automotive commercial crafted completely by sequencing and editing AI-assisted vehicle shots into a cohesive narrative</p>
-            <video class="project-video" width="1280" height="704" autoplay muted loop playsinline controls preload="metadata">
+            <video class="project-video" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-ferrari.jpg">
                 <source src="ferrari-video.mp4" type="video/mp4">
             </video>
         </section>
@@ -589,7 +589,7 @@
                     <img src="jacket_red_02.png" alt="Red and white jacket displayed on a hanger" aria-hidden="true">
                     <img src="jacket_02_colored.png" alt="Blue and navy jacket displayed on a hanger" aria-hidden="true">
                 </button>
-                <video class="apparel-video" muted controls playsinline preload="metadata" aria-label="Black and neon-green jacket video">
+                <video class="apparel-video" width="704" height="1280" muted controls playsinline preload="none" poster="poster-jacket-neon.jpg" aria-label="Black and neon-green jacket video">
                     <source src="jacket_neon_video.mp4" type="video/mp4">
                 </video>
             </div>
@@ -598,7 +598,7 @@
             <h2 id="toy-design-title" class="project-title">Toy Design Concepts</h2>
             <p class="project-caption">AI-assisted toy design concepts</p>
             <div class="toy-design-gallery">
-                <video class="toy-design-promo" width="1280" height="704" autoplay muted loop playsinline controls preload="metadata" aria-label="Warthog promotional video">
+                <video class="toy-design-promo" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-warthog.jpg" aria-label="Warthog promotional video">
                     <source src="warthog_promo.mp4" type="video/mp4">
                 </video>
                 <div class="toy-design-supporting-gallery">
@@ -713,6 +713,7 @@
                 enlargedImage.hidden = true;
                 enlargedVideo.hidden = false;
                 enlargedVideo.setAttribute('aria-label', video.getAttribute('aria-label'));
+                enlargedVideo.poster = video.poster;
                 enlargedVideo.src = video.currentSrc || video.querySelector('source').src;
                 imageDialog.showModal();
                 const playback = enlargedVideo.play();
@@ -727,9 +728,9 @@
         const apparelVideo = document.querySelector('.apparel-video');
         if (apparelVideo) {
             const apparelLooks = [
-                { video: 'jacket_neon_video.mp4', label: 'Black and neon-green jacket video' },
-                { video: 'jacket_red_video.mp4', label: 'Red and white jacket video' },
-                { video: 'jacket_video_01.mp4', label: 'Blue and navy jacket video' }
+                { video: 'jacket_neon_video.mp4', poster: 'poster-jacket-neon.jpg', label: 'Black and neon-green jacket video' },
+                { video: 'jacket_red_video.mp4', poster: 'poster-jacket-red.jpg', label: 'Red and white jacket video' },
+                { video: 'jacket_video_01.mp4', poster: 'poster-jacket-blue.jpg', label: 'Blue and navy jacket video' }
             ];
             let activeApparelLook = 0;
             const playApparelVideo = () => {
@@ -758,6 +759,7 @@
 
                 const nextLook = apparelLooks[activeApparelLook];
                 apparelVideo.setAttribute('aria-label', nextLook.label);
+                apparelVideo.poster = nextLook.poster;
                 apparelVideo.src = nextLook.video;
                 apparelVideo.load();
                 playApparelVideo();
@@ -772,6 +774,41 @@
             }, { threshold: 0.5 });
             apparelSectionObserver.observe(document.querySelector('#jacket-section'));
         }
+
+        const deferredVideos = document.querySelectorAll('video[data-autoplay], video.apparel-video');
+        const videoPreloadObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                entry.target.preload = 'auto';
+                entry.target.load();
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '200px 0px' });
+        deferredVideos.forEach((video) => {
+            videoPreloadObserver.observe(video);
+        });
+
+        const autoplayObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+                    const playback = video.play();
+                    if (playback) {
+                        playback.catch((error) => {
+                            console.error(`Unable to play ${video.getAttribute('aria-label')}.`, error);
+                        });
+                    }
+                } else {
+                    video.pause();
+                }
+            });
+        }, { threshold: [0, 0.25] });
+        document.querySelectorAll('video[data-autoplay]').forEach((video) => {
+            autoplayObserver.observe(video);
+        });
 
         imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => {
             imageDialog.close();
