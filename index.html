@@ -149,50 +149,8 @@
             display: grid;
             grid-template-columns: minmax(0, 2.06fr) minmax(0, 1fr);
             gap: 16px;
-            width: 100%;
-            min-width: 0;
+            width: min(1388px, 95vw);
             height: min(62vh, 840px);
-        }
-
-        .toy-design-stage {
-            display: grid;
-            grid-template-columns: 30px minmax(0, 1fr) 30px;
-            align-items: center;
-            gap: 12px;
-            width: min(1464px, 100%);
-        }
-
-        .toy-design-arrow {
-            display: grid;
-            width: 30px;
-            height: 30px;
-            place-items: center;
-            border: 1px solid rgba(248, 249, 250, 0.5);
-            border-radius: 50%;
-            color: #f8f9fa;
-            background: rgba(248, 249, 250, 0.08);
-            font: inherit;
-            font-size: 1.15em;
-            line-height: 1;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .toy-design-arrow:hover {
-            background: rgba(248, 249, 250, 0.2);
-        }
-
-        .toy-design-arrow:focus-visible {
-            outline: 2px solid #f8f9fa;
-            outline-offset: 3px;
-        }
-
-        .toy-design-current {
-            min-width: 76px;
-            margin: 8px auto 0;
-            color: #bdc3c7;
-            font-size: 0.9em;
-            text-align: center;
         }
 
         .toy-design-gallery > .toy-design-promo {
@@ -464,20 +422,8 @@
             .toy-design-gallery {
                 grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
                 gap: 8px;
-                width: 100%;
+                width: 95vw;
                 height: min(30vh, 220px);
-            }
-
-            .toy-design-stage {
-                width: 100%;
-                grid-template-columns: 24px minmax(0, 1fr) 24px;
-                gap: 4px;
-            }
-
-            .toy-design-arrow {
-                width: 24px;
-                height: 24px;
-                font-size: 1em;
             }
 
             .toy-design-supporting-gallery {
@@ -565,13 +511,8 @@
             }
 
             .toy-design-gallery {
-                width: min(2800px, 100%);
+                width: min(2800px, 90vw);
                 height: min(68vh, 1200px);
-            }
-
-            .toy-design-stage {
-                width: min(2920px, 90vw);
-                grid-template-columns: clamp(36px, 2.4vw, 48px) minmax(0, 1fr) clamp(36px, 2.4vw, 48px);
             }
 
             .toys-collectibles-gallery {
@@ -656,24 +597,19 @@
         <section id="toy-design-section" class="page-section toy-design-section" aria-labelledby="toy-design-title">
             <h2 id="toy-design-title" class="project-title">Toy Design Concepts</h2>
             <p class="project-caption">AI-assisted toy design concepts</p>
-            <div class="toy-design-stage" role="group" aria-label="Choose a toy design">
-                <button class="toy-design-arrow" type="button" aria-label="Previous toy design" aria-controls="toy-design-gallery">&lsaquo;</button>
-                <div class="toy-design-gallery" id="toy-design-gallery">
-                    <video class="toy-design-promo" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-warthog.jpg" aria-label="Warthog promotional video">
-                        <source src="warthog_promo.mp4" type="video/mp4">
-                    </video>
-                    <div class="toy-design-supporting-gallery">
-                        <button class="clothing-image-button" type="button">
-                            <img src="warthog_instructional_booklet.png" alt="M12 Warthog LRV final assembly instructional booklet">
-                        </button>
-                        <button class="clothing-image-button" type="button">
-                            <img src="warthog_box.png" alt="UNSC Warthog building set packaging box">
-                        </button>
-                    </div>
+            <div class="toy-design-gallery">
+                <video class="toy-design-promo" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-warthog.jpg" aria-label="Warthog promotional video">
+                    <source src="warthog_promo.mp4" type="video/mp4">
+                </video>
+                <div class="toy-design-supporting-gallery">
+                    <button class="clothing-image-button" type="button">
+                        <img src="warthog_instructional_booklet.png" alt="M12 Warthog LRV final assembly instructional booklet">
+                    </button>
+                    <button class="clothing-image-button" type="button">
+                        <img src="warthog_box.png" alt="UNSC Warthog building set packaging box">
+                    </button>
                 </div>
-                <button class="toy-design-arrow" type="button" aria-label="Next toy design" aria-controls="toy-design-gallery">&rsaquo;</button>
             </div>
-            <div class="toy-design-current" aria-live="polite">Warthog</div>
         </section>
         <section id="toys-collectibles-section" class="page-section toys-collectibles-section" aria-labelledby="toys-collectibles-title">
             <h2 id="toys-collectibles-title" class="project-title">Toys &amp; Collectibles</h2>
@@ -838,65 +774,6 @@
             }, { threshold: 0.5 });
             apparelSectionObserver.observe(document.querySelector('#jacket-section'));
         }
-
-        const toyDesigns = [
-            {
-                name: 'Warthog',
-                video: 'warthog_promo.mp4',
-                poster: 'poster-warthog.jpg',
-                videoLabel: 'Warthog promotional video',
-                images: [
-                    { src: 'warthog_instructional_booklet.png', alt: 'M12 Warthog LRV final assembly instructional booklet' },
-                    { src: 'warthog_box.png', alt: 'UNSC Warthog building set packaging box' }
-                ]
-            },
-            {
-                name: 'Crazy Taxi',
-                video: 'crazy-taxi-video.mp4',
-                poster: 'poster-crazy-taxi.jpg',
-                videoLabel: 'Crazy Taxi promotional video',
-                images: [
-                    { src: 'crazy-taxi-booklet.png', alt: 'Crazy Taxi final assembly instruction booklet' },
-                    { src: 'crazy-taxi-box.png', alt: 'Crazy Taxi building set packaging box' }
-                ]
-            }
-        ];
-        const toyDesignVideo = document.querySelector('.toy-design-promo');
-        const toyDesignVideoSource = toyDesignVideo.querySelector('source');
-        const toyDesignImages = document.querySelectorAll('.toy-design-supporting-gallery img');
-        const toyDesignCurrent = document.querySelector('.toy-design-current');
-        let activeToyDesign = 0;
-
-        const selectToyDesign = (index) => {
-            activeToyDesign = (index + toyDesigns.length) % toyDesigns.length;
-            const design = toyDesigns[activeToyDesign];
-
-            toyDesignVideo.pause();
-            toyDesignVideo.setAttribute('aria-label', design.videoLabel);
-            toyDesignVideo.poster = design.poster;
-            toyDesignVideoSource.src = design.video;
-            toyDesignVideo.load();
-
-            toyDesignImages.forEach((image, imageIndex) => {
-                image.src = design.images[imageIndex].src;
-                image.alt = design.images[imageIndex].alt;
-            });
-            toyDesignCurrent.textContent = design.name;
-
-            const playback = toyDesignVideo.play();
-            if (playback) {
-                playback.catch((error) => {
-                    console.error(`Unable to play ${design.videoLabel}.`, error);
-                });
-            }
-        };
-
-        document.querySelector('.toy-design-stage > button[aria-label="Previous toy design"]').addEventListener('click', () => {
-            selectToyDesign(activeToyDesign - 1);
-        });
-        document.querySelector('.toy-design-stage > button[aria-label="Next toy design"]').addEventListener('click', () => {
-            selectToyDesign(activeToyDesign + 1);
-        });
 
         const deferredVideos = document.querySelectorAll('video[data-autoplay], video.apparel-video');
         const videoPreloadObserver = new IntersectionObserver((entries, observer) => {
