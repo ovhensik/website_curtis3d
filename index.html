@@ -17,6 +17,7 @@
 
         html {
             background: #000;
+            overflow-x: clip;
             scroll-snap-type: y mandatory;
             scroll-behavior: smooth;
         }
@@ -48,24 +49,57 @@
         .intro-section {
             position: relative;
             isolation: isolate;
-            background-image: url("ascii_jacket_01.png");
-            background-position: center;
-            background-size: auto 100%;
-            background-repeat: no-repeat;
         }
 
-        .intro-section::before {
+        .intro-media {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 0;
+            width: 100vw;
+            height: 42.857vw;
+            transform: translate(-50%, -50%);
+            isolation: isolate;
+        }
+
+        .intro-media::before {
             content: "";
             position: absolute;
-            inset: 0;
+            inset: -2px;
             z-index: 0;
-            background: rgba(0, 0, 0, var(--intro-fade, 0));
+            background: rgba(0, 0, 0, var(--intro-fade, 0.35));
+            pointer-events: none;
+        }
+
+        .intro-video {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             pointer-events: none;
         }
 
         .intro {
             position: relative;
             z-index: 1;
+        }
+
+        .intro-credit {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 0;
+            z-index: 1;
+            width: 100%;
+            margin: 0;
+            padding: 0 24px;
+            color: #f8f9fa;
+            font-size: 0.9em;
+            line-height: 1.2;
+            text-align: right;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+            pointer-events: none;
         }
 
         .page-indicators {
@@ -543,6 +577,12 @@
 <body>
     <main class="container">
         <section id="intro-section" class="page-section intro-section">
+            <div class="intro-media">
+                <video class="intro-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                    <source src="intro-video.mp4" type="video/mp4">
+                </video>
+                <p class="intro-credit">Prompted with Krea and LTX 2.5</p>
+            </div>
             <div class="intro">
                 <h1>David Curtis</h1>
                 <p class="tagline">3D Hard Surface Artist. I create technical tools.</p>
@@ -806,7 +846,7 @@
                 }
             });
         }, { threshold: [0, 0.25] });
-        document.querySelectorAll('video[data-autoplay]').forEach((video) => {
+        document.querySelectorAll('video[data-autoplay], video.intro-video').forEach((video) => {
             autoplayObserver.observe(video);
         });
 
@@ -839,7 +879,8 @@
                 const sectionTop = introSection.getBoundingClientRect().top;
                 const sectionHeight = introSection.offsetHeight;
                 const fadeProgress = Math.min(1, Math.max(0, -sectionTop / sectionHeight));
-                introSection.style.setProperty('--intro-fade', fadeProgress);
+                const fadeOpacity = 0.35 + fadeProgress * 0.65;
+                introSection.style.setProperty('--intro-fade', fadeOpacity);
                 fadeFrame = null;
             });
         };
