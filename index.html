@@ -267,6 +267,28 @@
             visibility: visible;
         }
 
+        @media (min-device-width: 2400px) and (max-device-width: 2600px) and
+               (min-device-height: 1300px) and (max-resolution: 1.25dppx),
+               (min-device-width: 1600px) and (max-device-width: 2399px) and (min-device-height: 900px) and
+               (min-resolution: 1.25dppx) and (max-resolution: 1.75dppx),
+               (min-device-width: 1200px) and (max-device-width: 1599px) and (min-device-height: 700px) and
+               (min-resolution: 1.75dppx) and (max-resolution: 2.25dppx) {
+            .clothing-gallery.apparel-gallery {
+                width: min(1625px, 90vw);
+                /* Preserve both source ratios while aligning their rendered heights. */
+                grid-template-columns: 1.357fr 1.357fr 1fr;
+            }
+
+            .apparel-image-button {
+                height: auto;
+                aspect-ratio: 768 / 1029;
+            }
+
+            .clothing-gallery.apparel-gallery video {
+                max-height: min(82vh, 780px);
+            }
+        }
+
         .igaming-gallery img {
             display: block;
             width: 100%;
@@ -526,8 +548,17 @@
                 width: min(3200px, 90vw);
             }
 
+            .clothing-gallery.apparel-gallery {
+                width: min(3200px, 90vw);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
             .clothing-gallery img,
             .clothing-gallery video {
+                max-height: min(68vh, 1300px);
+            }
+
+            .clothing-gallery.apparel-gallery video {
                 max-height: min(68vh, 1300px);
             }
 
