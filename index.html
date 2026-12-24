@@ -185,8 +185,8 @@
             display: grid;
             grid-template-columns: minmax(0, 2.06fr) minmax(0, 1fr);
             gap: 16px;
-            width: min(1388px, 95vw);
-            height: min(62vh, 840px);
+            width: min(2800px, calc(180vh + 16px), 95vw);
+            height: min(68vh, 1200px);
         }
 
         .toy-design-gallery > .toy-design-promo {
@@ -576,10 +576,26 @@
             }
         }
 
-        @media (min-width: 1800px) {
-            .toy-design-gallery {
-                width: min(2400px, calc(180vh + 16px), 95vw);
-                height: min(68vh, 1200px);
+        @media (min-width: 701px) and (max-resolution: 1.99dppx) {
+            .toy-carousel {
+                /* Preserve the 1440p layout, then grow for wider displays. */
+                width: min(calc(100vw - 32px), max(1920px, calc(125vw - 1280px)));
+            }
+        }
+
+        @media (min-width: 1800px) and (max-resolution: 1.99dppx) {
+            .toy-carousel-slide {
+                padding: 0 64px;
+            }
+
+            .toy-carousel-arrow {
+                width: 60px;
+                height: 60px;
+                font-size: 3.5em;
+            }
+
+            .toys-collectibles-gallery {
+                width: min(1488px, 95vw);
             }
         }
 
@@ -653,7 +669,7 @@
             }
 
             .toy-design-gallery {
-                width: min(2800px, 90vw);
+                width: min(2800px, calc(180vh + 16px), 90vw);
                 height: min(68vh, 1200px);
             }
 
