@@ -216,6 +216,80 @@
             object-fit: contain;
         }
 
+        .toy-carousel {
+            position: relative;
+            width: 100%;
+        }
+
+        .toy-carousel-slides {
+            display: flex;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .toy-carousel-slides::-webkit-scrollbar {
+            display: none;
+        }
+
+        .toy-carousel-slide {
+            display: flex;
+            flex: 0 0 100%;
+            min-width: 0;
+            align-items: center;
+            justify-content: center;
+            padding: 0 48px;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        .toy-carousel-slide > .toy-design-gallery,
+        .toy-carousel-slide > .toys-collectibles-gallery {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .toy-carousel-arrow {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            transform: translateY(-50%);
+            color: #f8f9fa;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            font: inherit;
+            font-size: 2.25em;
+        }
+
+        .toy-carousel-arrow:first-child {
+            left: 0;
+        }
+
+        .toy-carousel-arrow:last-child {
+            right: 0;
+        }
+
+        .toy-carousel-arrow:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .toy-carousel-arrow:focus-visible {
+            outline: 2px solid #f8f9fa;
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toy-carousel-slides {
+                scroll-behavior: auto;
+            }
+        }
+
         .igaming-gallery {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -462,7 +536,7 @@
             }
 
             .toys-collectibles-gallery img {
-                height: min(34vh, 300px);
+                height: min(10vh, 85px);
             }
 
             .toys-collectibles-gallery .clothing-image-button:last-child:nth-child(odd) {
@@ -663,55 +737,63 @@
         </section>
         <section id="toy-design-section" class="page-section toy-design-section" aria-labelledby="toy-design-title">
             <h2 id="toy-design-title" class="project-title">Toy Design Concepts</h2>
-            <p class="project-caption">AI-assisted toy design concepts</p>
-            <div class="toy-design-gallery">
-                <video class="toy-design-promo" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-warthog.jpg" aria-label="Warthog promotional video">
-                    <source src="warthog_promo.mp4" type="video/mp4">
-                </video>
-                <div class="toy-design-supporting-gallery">
-                    <button class="clothing-image-button" type="button">
-                        <img src="warthog_instructional_booklet.png" alt="M12 Warthog LRV final assembly instructional booklet">
-                    </button>
-                    <button class="clothing-image-button" type="button">
-                        <img src="warthog_box.png" alt="UNSC Warthog building set packaging box">
-                    </button>
-                </div>
-            </div>
-        </section>
-        <section id="toys-collectibles-section" class="page-section toys-collectibles-section" aria-labelledby="toys-collectibles-title">
-            <h2 id="toys-collectibles-title" class="project-title">Toys &amp; Collectibles</h2>
             <p class="project-caption">AI-assisted toy and collectible visualization showcasing custom packaging concepts with existing IP</p>
-            <div class="toys-collectibles-gallery">
-                <button class="clothing-image-button" type="button">
-                    <img src="akali_upscale.png" alt="Akali collectible figure in League of Legends collector packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="bowser_upscale.png" alt="Bowser collectible figure in Super Mario Bros. Movie collector packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="doctordoom_upscale.png" alt="Doctor Doom collectible figure in Avengers: Doomsday collector packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="hulk_upscale.png" alt="Hulk collectible figure in Marvel collector packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="venom_upscale.png" alt="Venom collectible figure in Marvel collector packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="hatsune_01_upscale.png" alt="Hatsune Miku collectible figure in Fortnite Series packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="nightmare_01_upscale.png" alt="Jack Skellington collectible figure in The Nightmare Before Christmas packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="nightmare_02_upscale.png" alt="Oogie Boogie collectible figure in The Nightmare Before Christmas packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="pikachu_upscale.png" alt="Pikachu collectible figures in Pokémon collector packaging">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="yorha_upscale.png" alt="2B collectible figure from NieR:Automata in collector packaging">
-                </button>
+            <div class="toy-carousel" role="region" aria-label="Toy design galleries">
+                <div class="toy-carousel-slides">
+                    <div class="toy-carousel-slide" role="group" aria-label="1 of 2: Warthog design">
+                        <div class="toy-design-gallery">
+                            <video class="toy-design-promo" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-warthog.jpg" aria-label="Warthog promotional video">
+                                <source src="warthog_promo.mp4" type="video/mp4">
+                            </video>
+                            <div class="toy-design-supporting-gallery">
+                                <button class="clothing-image-button" type="button">
+                                    <img src="warthog_instructional_booklet.png" alt="M12 Warthog LRV final assembly instructional booklet">
+                                </button>
+                                <button class="clothing-image-button" type="button">
+                                    <img src="warthog_box.png" alt="UNSC Warthog building set packaging box">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="toy-carousel-slide" role="group" aria-label="2 of 2: Toys and collectibles">
+                        <div class="toys-collectibles-gallery">
+                            <button class="clothing-image-button" type="button">
+                                <img src="akali_upscale.png" alt="Akali collectible figure in League of Legends collector packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="bowser_upscale.png" alt="Bowser collectible figure in Super Mario Bros. Movie collector packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="doctordoom_upscale.png" alt="Doctor Doom collectible figure in Avengers: Doomsday collector packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="hulk_upscale.png" alt="Hulk collectible figure in Marvel collector packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="venom_upscale.png" alt="Venom collectible figure in Marvel collector packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="hatsune_01_upscale.png" alt="Hatsune Miku collectible figure in Fortnite Series packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="nightmare_01_upscale.png" alt="Jack Skellington collectible figure in The Nightmare Before Christmas packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="nightmare_02_upscale.png" alt="Oogie Boogie collectible figure in The Nightmare Before Christmas packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="pikachu_upscale.png" alt="Pikachu collectible figures in Pokémon collector packaging">
+                            </button>
+                            <button class="clothing-image-button" type="button">
+                                <img src="yorha_upscale.png" alt="2B collectible figure from NieR:Automata in collector packaging">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="toy-carousel-controls" aria-label="Toy gallery navigation">
+                    <button class="toy-carousel-arrow" type="button" aria-label="Previous gallery" disabled>&#8592;</button>
+                    <button class="toy-carousel-arrow" type="button" aria-label="Next gallery">&#8594;</button>
+                </div>
             </div>
         </section>
         <section id="igaming-section" class="page-section igaming-section" aria-labelledby="icons-title">
@@ -748,7 +830,6 @@
         <a class="page-indicator" href="#product-section" aria-label="Product Visualization"></a>
         <a class="page-indicator" href="#jacket-section" aria-label="Fashion &amp; Apparel"></a>
         <a class="page-indicator" href="#toy-design-section" aria-label="Toy Design Concepts"></a>
-        <a class="page-indicator" href="#toys-collectibles-section" aria-label="Toys &amp; Collectibles"></a>
         <a class="page-indicator" href="#igaming-section" aria-label="Gaming &amp; UI"></a>
     </nav>
     <dialog class="image-dialog" aria-label="Enlarged project media">
@@ -757,6 +838,22 @@
         <video controls muted loop playsinline preload="metadata" aria-label="Enlarged perfume commercial video" hidden></video>
     </dialog>
     <script>
+        const toySlides = document.querySelector('.toy-carousel-slides');
+        const toySlideCount = toySlides.querySelectorAll('.toy-carousel-slide').length;
+        const toyArrows = document.querySelectorAll('.toy-carousel-arrow');
+        const updateToyControls = () => {
+            const activeSlide = Math.round(toySlides.scrollLeft / toySlides.clientWidth);
+            toyArrows[0].disabled = activeSlide === 0;
+            toyArrows[1].disabled = activeSlide === toySlideCount - 1;
+        };
+        const showToySlide = (index) => {
+            toySlides.scrollTo({ left: index * toySlides.clientWidth });
+        };
+        toyArrows.forEach((arrow, index) => {
+            arrow.addEventListener('click', () => showToySlide(index === 0 ? 0 : toySlideCount - 1));
+        });
+        toySlides.addEventListener('scroll', updateToyControls, { passive: true });
+
         const imageDialog = document.querySelector('.image-dialog');
         const enlargedImage = imageDialog.querySelector('img');
         const enlargedVideo = imageDialog.querySelector('video');
