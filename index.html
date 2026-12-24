@@ -781,34 +781,34 @@
                     <div class="toy-carousel-slide" role="group" aria-label="2 of 2: Toys and collectibles">
                         <div class="toys-collectibles-gallery">
                             <button class="clothing-image-button" type="button">
-                                <img src="akali_upscale.png" alt="Akali collectible figure in League of Legends collector packaging">
+                                <img src="akali_upscale.webp" data-full-src="akali_upscale.png" alt="Akali collectible figure in League of Legends collector packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="bowser_upscale.png" alt="Bowser collectible figure in Super Mario Bros. Movie collector packaging">
+                                <img src="bowser_upscale.webp" data-full-src="bowser_upscale.png" alt="Bowser collectible figure in Super Mario Bros. Movie collector packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="doctordoom_upscale.png" alt="Doctor Doom collectible figure in Avengers: Doomsday collector packaging">
+                                <img src="doctordoom_upscale.webp" data-full-src="doctordoom_upscale.png" alt="Doctor Doom collectible figure in Avengers: Doomsday collector packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="hulk_upscale.png" alt="Hulk collectible figure in Marvel collector packaging">
+                                <img src="hulk_upscale.webp" data-full-src="hulk_upscale.png" alt="Hulk collectible figure in Marvel collector packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="venom_upscale.png" alt="Venom collectible figure in Marvel collector packaging">
+                                <img src="venom_upscale.webp" data-full-src="venom_upscale.png" alt="Venom collectible figure in Marvel collector packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="hatsune_01_upscale.png" alt="Hatsune Miku collectible figure in Fortnite Series packaging">
+                                <img src="hatsune_01_upscale.webp" data-full-src="hatsune_01_upscale.png" alt="Hatsune Miku collectible figure in Fortnite Series packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="nightmare_01_upscale.png" alt="Jack Skellington collectible figure in The Nightmare Before Christmas packaging">
+                                <img src="nightmare_01_upscale.webp" data-full-src="nightmare_01_upscale.png" alt="Jack Skellington collectible figure in The Nightmare Before Christmas packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="nightmare_02_upscale.png" alt="Oogie Boogie collectible figure in The Nightmare Before Christmas packaging">
+                                <img src="nightmare_02_upscale.webp" data-full-src="nightmare_02_upscale.png" alt="Oogie Boogie collectible figure in The Nightmare Before Christmas packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="pikachu_upscale.png" alt="Pikachu collectible figures in Pokémon collector packaging">
+                                <img src="pikachu_upscale.webp" data-full-src="pikachu_upscale.png" alt="Pikachu collectible figures in Pokémon collector packaging">
                             </button>
                             <button class="clothing-image-button" type="button">
-                                <img src="yorha_upscale.png" alt="2B collectible figure from NieR:Automata in collector packaging">
+                                <img src="yorha_upscale.webp" data-full-src="yorha_upscale.png" alt="2B collectible figure from NieR:Automata in collector packaging">
                             </button>
                         </div>
                     </div>
@@ -877,6 +877,20 @@
         });
         toySlides.addEventListener('scroll', updateToyControls, { passive: true });
 
+        const toyGalleryPredecodeObserver = new IntersectionObserver((entries, observer) => {
+            if (!entries[0].isIntersecting) {
+                return;
+            }
+
+            document.querySelectorAll('.toys-collectibles-gallery img').forEach((image) => {
+                image.decode().catch((error) => {
+                    console.error(`Unable to prepare ${image.alt}.`, error);
+                });
+            });
+            observer.disconnect();
+        }, { rootMargin: '1000px 0px' });
+        toyGalleryPredecodeObserver.observe(document.querySelector('#toy-design-section'));
+
         const imageDialog = document.querySelector('.image-dialog');
         const enlargedImage = imageDialog.querySelector('img');
         const enlargedVideo = imageDialog.querySelector('video');
@@ -889,7 +903,7 @@
                 enlargedVideo.load();
                 enlargedVideo.hidden = true;
                 enlargedImage.hidden = false;
-                enlargedImage.src = image.src;
+                enlargedImage.src = image.dataset.fullSrc || image.src;
                 enlargedImage.alt = image.alt;
                 imageDialog.showModal();
             });
