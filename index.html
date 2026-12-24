@@ -576,6 +576,13 @@
             }
         }
 
+        @media (min-width: 1800px) {
+            .toy-design-gallery {
+                width: min(2400px, calc(180vh + 16px), 95vw);
+                height: min(68vh, 1200px);
+            }
+        }
+
         @media (min-width: 3200px) and (min-height: 1200px),
                (min-resolution: 2dppx) and (min-width: 1800px) and (min-height: 1000px) {
             .container {
@@ -842,7 +849,7 @@
         const toySlideCount = toySlides.querySelectorAll('.toy-carousel-slide').length;
         const toyArrows = document.querySelectorAll('.toy-carousel-arrow');
         const updateToyControls = () => {
-            const activeSlide = Math.round(toySlides.scrollLeft / toySlides.clientWidth);
+            const activeSlide = Math.min(toySlideCount - 1, Math.max(0, Math.round(toySlides.scrollLeft / toySlides.clientWidth)));
             toyArrows[0].disabled = activeSlide === 0;
             toyArrows[1].disabled = activeSlide === toySlideCount - 1;
         };
