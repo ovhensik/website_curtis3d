@@ -434,11 +434,28 @@
         }
 
         .project-image.beauty-preview::before {
-            background-image: url("poster-minimalist-perfume.jpg");
+            content: none;
+        }
+
+        .project-triptych {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
+            background: #303238;
+        }
+
+        .project-image .project-triptych img {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            object-fit: cover;
         }
 
         .project-image.apparel-preview::before {
-            background-image: url("jacket_neon_01_v3.png");
+            content: none;
         }
 
         .project-card:hover .project-image img {
@@ -812,7 +829,11 @@
         <section id="portfolio" class="project-grid" aria-label="Selected portfolio projects">
             <article class="project-card" data-category="beauty">
                 <a class="project-image portrait-preview beauty-preview" href="case-studies/beauty.html" aria-label="View Commercial Beauty and Fragrance case study">
-                    <img class="contain" src="poster-minimalist-perfume.jpg" alt="Studio-lit perfume bottle on a stone pedestal" fetchpriority="high">
+                    <span class="project-triptych" aria-hidden="true">
+                        <img src="poster-perfume-beauty.jpg" alt="" fetchpriority="high">
+                        <img src="poster-pearlescent-perfume.jpg" alt="" loading="lazy">
+                        <img src="poster-minimalist-perfume.jpg" alt="" loading="lazy">
+                    </span>
                 </a>
                 <div class="card-copy">
                     <div class="card-heading">
@@ -836,7 +857,11 @@
 
             <article class="project-card" data-category="fashion">
                 <a class="project-image portrait-preview apparel-preview" href="case-studies/apparel.html" aria-label="View Technical Apparel case study">
-                    <img class="contain" src="jacket_neon_01_v3.png" alt="Black technical jacket with neon-green piping, displayed on a hanger" loading="lazy">
+                    <span class="project-triptych" aria-hidden="true">
+                        <img src="jacket_neon_01_v3.png" alt="" fetchpriority="high">
+                        <img src="jacket_red_02.png" alt="" loading="lazy">
+                        <img src="jacket_02_colored.png" alt="" loading="lazy">
+                    </span>
                 </a>
                 <div class="card-copy">
                     <div class="card-heading">
