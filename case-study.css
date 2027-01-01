@@ -370,6 +370,10 @@ video::backdrop {
     gap: 11px;
 }
 
+.image-collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .thumbs .tile {
     aspect-ratio: 144 / 128;
 }

@@ -34,7 +34,7 @@
     <main class="page">
         <p class="kicker">Case Study // Product Visualization</p>
         <h1>High-Energy Product Visualization — Automotive Study</h1>
-        <p class="subtitle">A cinematic automotive product study presented as a short motion piece.</p>
+        <p class="subtitle">A high-energy automotive product visualization built from curated reference imagery, AI-generated video workflows in ComfyUI, and final editing in FilmCraft.</p>
 
         <dl class="meta">
             <div><dt>Role</dt><dd>3D Product Artist</dd></div>
@@ -47,25 +47,28 @@
             <div class="hero hero--single">
                 <video controls muted loop playsinline preload="metadata" poster="../poster-ferrari.jpg" src="../ferrari-video.mp4" aria-label="Automotive product visualization video"></video>
             </div>
-            <figcaption class="hero-caption">Press play for the full automotive sequence.</figcaption>
         </figure>
 
         <div class="breakdown">
             <section>
-                <h2><span>01 //</span> Surface &amp; Lighting</h2>
-                <div class="split">
-                    <img class="tile position-arch" src="../poster-ferrari.jpg" alt="Front wheel arch and side surfacing of the white car" loading="lazy">
-                    <p>A white paint finish puts the focus on form. Cinematic light and a dark treeline backdrop separate the body surfaces and make the reflections easy to read.</p>
+                <h2><span>01 //</span> Image Collection</h2>
+                <div class="thumbs image-collection">
+                    <img class="tile" src="../2018-ferrari-488-gtb-6825-20_orig.jpg" alt="Ferrari wheel and yellow brake caliper detail" loading="lazy">
+                    <img class="tile" src="../ferrarI_lights.png" alt="Close-up of the Ferrari headlight" loading="lazy">
+                    <img class="tile" src="../ferrarI_logo (2).png" alt="Ferrari shield badge on the car body" loading="lazy">
+                    <img class="tile" src="../ferrari_taillight_03.png" alt="Close-up of the Ferrari rear taillight" loading="lazy">
                 </div>
+                <p>I curated a reference library combining sourced imagery with AI-generated stills. These images established the visual direction and served as first-frame references for the subsequent video-generation workflows.</p>
             </section>
             <section>
-                <h2><span>02 //</span> Detail Framing</h2>
-                <div class="thumbs">
-                    <div class="crop crop--wheel"><img src="../poster-ferrari.jpg" alt="Wheel and brake caliper detail" loading="lazy"></div>
-                    <div class="crop crop--lamp"><img src="../poster-ferrari.jpg" alt="Headlight detail" loading="lazy"></div>
-                    <div class="crop crop--badge"><img src="../poster-ferrari.jpg" alt="Front badge and intake detail" loading="lazy"></div>
-                </div>
-                <p>Wheel, headlight, and front badge details from the opening frame.</p>
+                <h2><span>02 //</span> AI Video Generation</h2>
+                <img class="tile wide" src="../ferrari-ai-video-workflow.png" alt="AI image-to-video workflow using a Ferrari headlight image, prompt, and generated video" loading="lazy">
+                <p>I used these images as first-frame references for LTX 2.5 image-to-video workflows in ComfyUI. I crafted prompts and configured each generation for the desired aspect ratio, output resolution, duration, and frame rate.</p>
+            </section>
+            <section>
+                <h2><span>03 //</span> Video Editing</h2>
+                <img class="tile wide" src="../ferrari-video-editing-workflow.png" alt="Ferrari video editing timeline and preview in Adobe Premiere Pro" loading="lazy">
+                <p>I imported the generated clips into FilmCraft, an open-source video editor, and assembled the sequence by refining clip durations, adding cuts and transitions, and synchronizing the edit with fast-paced music. The result is a high-energy product visualization created entirely with AI-generated video.</p>
             </section>
         </div>
 
