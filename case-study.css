@@ -247,6 +247,65 @@ video::backdrop {
     background: #000;
 }
 
+.image-lightbox {
+    position: fixed;
+    width: min(94vw, 1440px);
+    height: min(92vh, 960px);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 34px 16px 16px;
+    overflow: hidden;
+    border: 1px solid #3a3d42;
+    border-radius: 8px;
+    background: #0a0c10;
+    color: #f0f1f2;
+}
+
+.image-lightbox::backdrop {
+    background: rgb(0 0 0 / 84%);
+    backdrop-filter: blur(3px);
+}
+
+.image-lightbox-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.image-lightbox-close {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #45494e;
+    border-radius: 5px;
+    background: #17191d;
+    color: #f0f1f2;
+    font: inherit;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.image-lightbox-close:hover,
+.image-lightbox-close:focus-visible {
+    background: #292c30;
+    outline: 1px solid #8d9299;
+}
+
+.page img[role="button"] {
+    cursor: zoom-in;
+}
+
+.page img[role="button"]:focus-visible {
+    outline: 2px solid #aeb7c0;
+    outline-offset: -2px;
+}
+
 .hero-caption {
     margin: 8px 0 0;
     color: #8f9298;
