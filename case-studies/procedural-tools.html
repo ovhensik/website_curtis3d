@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0e10">
+    <meta name="description" content="Procedural hard-surface tool case study by David Curtis.">
+    <title>Procedural Hard Surface Tool — David Curtis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-start">
+                <a class="back-button" href="../index.html#portfolio">← Back to Portfolio</a>
+                <div class="brand">
+                    <a class="brand-name" href="../index.html">DAVID CURTIS</a>
+                    <span class="brand-trail">Portfolio / Technical Tools / Case Study</span>
+                </div>
+            </div>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="https://www.artstation.com/davidcurtis/" target="_blank" rel="noreferrer">3D Portfolio</a>
+                <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="../David_Curtis_Resume.pdf">Resume</a>
+                <a href="#contact">Contact</a>
+                <span class="availability">Available for Projects</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <p class="kicker">Case Study // Technical Tools</p>
+        <h1>Procedural Hard Surface Tool — Python &amp; Houdini</h1>
+        <p class="subtitle">A node-based workflow for building and exporting hard-surface geometry.</p>
+
+        <dl class="meta">
+            <div><dt>Role</dt><dd>Technical Toolmaker</dd></div>
+            <div><dt>Tools Used</dt><dd>Houdini, Python</dd></div>
+            <div><dt>Context</dt><dd>Tool Concept</dd></div>
+            <div><dt>Deliverables</dt><dd>Node Workflow, Export-Ready Mesh</dd></div>
+        </dl>
+
+        <figure>
+            <div class="graph" role="img" aria-label="Node graph: input geometry, profile and sweep, refinement, then mesh output">
+                <div class="node"><strong>INPUT</strong><span>geometry</span></div><i></i>
+                <div class="node"><strong>PROFILE / SWEEP</strong><span>curve to surface</span></div><i></i>
+                <div class="node"><strong>REFINE</strong><span>bevel, cuts, UVs</span></div><i></i>
+                <div class="node"><strong>OUTPUT</strong><span>export mesh</span></div>
+            </div>
+            <figcaption class="hero-caption">Conceptual overview of the procedural modeling graph.</figcaption>
+        </figure>
+
+        <div class="breakdown">
+            <section>
+                <h2><span>01 //</span> Repeatable Modeling Steps</h2>
+                <p>Separating profile, surface, detail, and export stages keeps the process easy to adjust and reuse. A change near the start of the graph carries through to the final mesh.</p>
+            </section>
+            <section>
+                <h2><span>02 //</span> Pipeline Breakdown</h2>
+                <ol class="steps">
+                    <li><strong>PROFILE</strong>Define the curve data that drives the shape.</li>
+                    <li><strong>SWEEP</strong>Generate the surface from the profile.</li>
+                    <li><strong>BEVEL</strong>Control edge width on the generated form.</li>
+                    <li><strong>BOOLEAN</strong>Add cut details.</li>
+                    <li><strong>EXPORT</strong>Map UVs and write out the mesh.</li>
+                </ol>
+            </section>
+        </div>
+
+        <footer id="contact" class="site-footer">
+            <span>Interested in working together?</span>
+            <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">Get in touch on GitHub ↗</a>
+        </footer>
+    </main>
+    <script src="../case-study.js"></script>
+</body>
+</html>

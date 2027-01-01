@@ -409,7 +409,8 @@
             padding: 0;
             border: 0;
             background: #1b1e22;
-            cursor: zoom-in;
+            cursor: pointer;
+            text-decoration: none;
         }
 
         .project-image img {
@@ -617,112 +618,6 @@
         .node-line:nth-child(11) { grid-area: 3 / 2; transform: rotate(-15deg); }
         .node-line:nth-child(13) { grid-area: 3 / 4; transform: rotate(12deg); }
 
-        .image-dialog {
-            width: fit-content;
-            max-width: min(92vw, 1200px);
-            max-height: 92vh;
-            margin: auto;
-            padding: calc(38px * var(--ui-scale, 1)) 12px 12px;
-            border: 1px solid #3a3d42;
-            border-radius: 9px;
-            background: #15171a;
-            color: #f0f1f2;
-        }
-
-        .image-dialog::backdrop {
-            background: rgba(0, 0, 0, 0.85);
-        }
-
-        .image-dialog img,
-        .image-dialog video {
-            display: block;
-            max-width: min(88vw, 1100px);
-            max-height: 82vh;
-            margin: auto;
-            object-fit: contain;
-        }
-
-        .image-dialog .technical-art {
-            zoom: var(--ui-scale, 1);
-            width: min(calc(80vw / var(--ui-scale, 1)), 900px);
-            aspect-ratio: 1.62 / 1;
-            border: 1px solid #39474e;
-            border-radius: 5px;
-        }
-
-        .image-dialog [hidden] {
-            display: none;
-        }
-
-        .dialog-close {
-            zoom: var(--ui-scale, 1);
-            position: absolute;
-            top: 8px;
-            right: 9px;
-            padding: 5px 9px;
-            border: 1px solid #393c41;
-            border-radius: 5px;
-            background: #202327;
-            color: #fff;
-            font: inherit;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        .beauty-dialog {
-            width: min(94vw, 1000px);
-            max-height: 90vh;
-            overflow-y: auto;
-            margin: auto;
-            padding: 38px 18px 18px;
-            border: 1px solid #3a3d42;
-            border-radius: 9px;
-            background: #15171a;
-            color: #f0f1f2;
-        }
-
-        .beauty-dialog::backdrop {
-            background: rgba(0, 0, 0, 0.85);
-        }
-
-        .beauty-dialog h2 {
-            margin: 0;
-            font-size: 20px;
-        }
-
-        .beauty-dialog > p {
-            margin: 5px 0 16px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .beauty-video-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .beauty-video-grid figure {
-            min-width: 0;
-            margin: 0;
-        }
-
-        .beauty-video-grid video {
-            display: block;
-            width: 100%;
-            max-height: 62vh;
-            border: 1px solid #292c30;
-            border-radius: 5px;
-            background: #0c0e10;
-            object-fit: contain;
-        }
-
-        .beauty-video-grid figcaption {
-            margin-top: 6px;
-            color: #d6d8da;
-            font-size: 11px;
-        }
-
         @media (max-width: 900px) {
             .showreel {
                 grid-template-columns: minmax(0, 560px);
@@ -738,16 +633,6 @@
                 display: none;
             }
 
-            .beauty-video-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .beauty-video-grid video {
-                width: auto;
-                max-width: 100%;
-                max-height: 50vh;
-                margin: 0 auto;
-            }
         }
 
         @media (max-width: 760px) {
@@ -926,55 +811,55 @@
 
         <section id="portfolio" class="project-grid" aria-label="Selected portfolio projects">
             <article class="project-card" data-category="beauty">
-                <button class="project-image portrait-preview beauty-preview" type="button" data-media="poster-minimalist-perfume.jpg" data-alt="Studio-lit minimalist perfume bottle on a stone pedestal" aria-label="Enlarge Commercial Beauty and Fragrance Concept">
+                <a class="project-image portrait-preview beauty-preview" href="case-studies/beauty.html" aria-label="View Commercial Beauty and Fragrance case study">
                     <img class="contain" src="poster-minimalist-perfume.jpg" alt="Studio-lit perfume bottle on a stone pedestal" fetchpriority="high">
-                </button>
+                </a>
                 <div class="card-copy">
                     <div class="card-heading">
                         <h2>Commercial Beauty &amp; Fragrance Concept</h2>
                     </div>
-                    <p class="card-meta"><span>Commercial Beauty · Hard Surface Render</span><a class="card-link" href="perfume-beauty-video.mp4" data-beauty-case-study>View Case Study →</a></p>
+                    <p class="card-meta"><span>Commercial Beauty · Hard Surface Render</span><a class="card-link" href="case-studies/beauty.html">View Case Study →</a></p>
                 </div>
             </article>
 
             <article class="project-card" data-category="product">
-                <button class="project-image" type="button" data-media="poster-ferrari.jpg" data-video="ferrari-video.mp4" data-alt="High-energy automotive product visualization" aria-label="Play High-Energy Product Visualization">
+                <a class="project-image" href="case-studies/automotive.html" aria-label="View Automotive Product Visualization case study">
                     <img src="poster-ferrari.jpg" alt="White performance car in a cinematic automotive scene" fetchpriority="high">
-                </button>
+                </a>
                 <div class="card-copy">
                     <div class="card-heading">
                         <h2>High-Energy Product Visualization — Automotive Study</h2>
                     </div>
-                    <p class="card-meta"><span>Product Visualization · Automotive · Sub-D</span><a class="card-link" href="ferrari-video.mp4" target="_blank" rel="noreferrer">View Video →</a></p>
+                    <p class="card-meta"><span>Product Visualization · Automotive · Sub-D</span><a class="card-link" href="case-studies/automotive.html">View Case Study →</a></p>
                 </div>
             </article>
 
             <article class="project-card" data-category="fashion">
-                <button class="project-image portrait-preview apparel-preview" type="button" data-media="jacket_neon_01_v3.png" data-alt="Black technical jacket with neon-green piping" aria-label="Enlarge Technical Apparel jacket project">
+                <a class="project-image portrait-preview apparel-preview" href="case-studies/apparel.html" aria-label="View Technical Apparel case study">
                     <img class="contain" src="jacket_neon_01_v3.png" alt="Black technical jacket with neon-green piping, displayed on a hanger" loading="lazy">
-                </button>
+                </a>
                 <div class="card-copy">
                     <div class="card-heading">
                         <h2>Technical Apparel — Black Jacket with Neon-Green Piping</h2>
                     </div>
-                    <p class="card-meta"><span>Fashion &amp; Apparel · 3D Garment Construction</span><a class="card-link" href="jacket_neon_video.mp4" target="_blank" rel="noreferrer">View Project →</a></p>
+                    <p class="card-meta"><span>Fashion &amp; Apparel · 3D Garment Construction</span><a class="card-link" href="case-studies/apparel.html">View Case Study →</a></p>
                 </div>
             </article>
 
             <article class="project-card" data-category="toy">
-                <button class="project-image" type="button" data-media="warthog_promo.png" data-video="warthog_promo.mp4" data-alt="M12 Warthog building set promotional render" aria-label="Play Toy Design Concepts promotional video">
+                <a class="project-image" href="case-studies/warthog.html" aria-label="View Warthog Toy Design case study">
                     <img src="warthog_promo.png" alt="Promotional render of a Warthog building set" loading="lazy">
-                </button>
+                </a>
                 <div class="card-copy">
                     <div class="card-heading">
                         <h2>Toy Design Concepts — Warthog Assembly &amp; Collector Packaging</h2>
                     </div>
-                    <p class="card-meta"><span>Toy Design · Packaging &amp; Instruction Booklet</span><a class="card-link" href="warthog_promo.mp4" target="_blank" rel="noreferrer">View Project →</a></p>
+                    <p class="card-meta"><span>Toy Design · Packaging &amp; Instruction Booklet</span><a class="card-link" href="case-studies/warthog.html">View Case Study →</a></p>
                 </div>
             </article>
 
             <article class="project-card" data-category="gaming">
-                <button class="project-image" type="button" data-media="High_Value_Amulet.png" data-alt="High-value amulet icon with a jeweled heart and bat wings" aria-label="Enlarge Gaming and UI iconography project">
+                <a class="project-image" href="case-studies/gaming-ui.html" aria-label="View Gaming and UI iconography case study">
                     <span class="icon-grid-preview" aria-hidden="true">
                         <img src="High_Value_Amulet.png" alt="" loading="lazy">
                         <img src="Low_Value_Coffin.png" alt="" loading="lazy">
@@ -985,17 +870,17 @@
                         <img src="Royals.png" alt="" loading="lazy">
                         <img src="High_Value_Amulet.png" alt="" loading="lazy">
                     </span>
-                </button>
+                </a>
                 <div class="card-copy">
                     <div class="card-heading">
                         <h2>Gaming &amp; UI — Iconography &amp; Asset Design</h2>
                     </div>
-                    <p class="card-meta"><span>Gaming &amp; UI · Iconography &amp; Symbol Sets</span><a class="card-link" href="#portfolio" data-filter-link="gaming">View Collection →</a></p>
+                    <p class="card-meta"><span>Gaming &amp; UI · Iconography &amp; Symbol Sets</span><a class="card-link" href="case-studies/gaming-ui.html">View Case Study →</a></p>
                 </div>
             </article>
 
             <article class="project-card" data-category="tools">
-                <button class="project-image" type="button" data-media="tools" data-alt="Procedural hard surface tool node graph" aria-label="Enlarge Procedural Hard Surface Tool">
+                <a class="project-image" href="case-studies/procedural-tools.html" aria-label="View Procedural Hard Surface Tool case study">
                     <span class="technical-art" aria-hidden="true">
                         <span class="node-canvas">
                             <span class="node-line"></span><span class="node node-1"><strong>INPUT</strong><span>geometry</span></span>
@@ -1008,12 +893,12 @@
                             <span class="node node-8"><strong>OUTPUT</strong><span>asset</span></span>
                         </span>
                     </span>
-                </button>
+                </a>
                 <div class="card-copy">
                     <div class="card-heading">
                         <h2>Procedural Hard Surface Tool — Python &amp; Houdini</h2>
                     </div>
-                    <p class="card-meta"><span>Technical Tools · Python / Houdini Pipeline</span><a class="card-link" href="https://github.com/ovhensik" target="_blank" rel="noreferrer">View Code Breakdown →</a></p>
+                    <p class="card-meta"><span>Technical Tools · Python / Houdini Pipeline</span><a class="card-link" href="case-studies/procedural-tools.html">View Case Study →</a></p>
                 </div>
             </article>
         </section>
@@ -1022,44 +907,6 @@
             <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">Get in touch on GitHub ↗</a>
         </footer>
     </main>
-
-    <dialog class="beauty-dialog" aria-labelledby="beauty-case-study-title">
-        <button class="dialog-close" type="button" aria-label="Close beauty case study">Close</button>
-        <h2 id="beauty-case-study-title">Commercial Beauty &amp; Fragrance</h2>
-        <p>Three product visualization studies.</p>
-        <div class="beauty-video-grid">
-            <figure>
-                <video controls muted loop playsinline preload="none" width="704" height="1280" data-src="perfume-beauty-video.mp4" poster="poster-perfume-beauty.jpg" aria-label="Perfume beauty product video"></video>
-                <figcaption>Perfume Beauty</figcaption>
-            </figure>
-            <figure>
-                <video controls muted loop playsinline preload="none" width="704" height="1280" data-src="pearlescent-perfume-video.mp4" poster="poster-pearlescent-perfume.jpg" aria-label="Pearlescent perfume video"></video>
-                <figcaption>Pearlescent Perfume</figcaption>
-            </figure>
-            <figure>
-                <video controls muted loop playsinline preload="none" width="704" height="1280" data-src="minimalist-perfume-video.mp4" poster="poster-minimalist-perfume.jpg" aria-label="Minimalist perfume video"></video>
-                <figcaption>Minimalist Perfume</figcaption>
-            </figure>
-        </div>
-    </dialog>
-
-    <dialog class="image-dialog" aria-label="Project media preview">
-        <button class="dialog-close" type="button" aria-label="Close preview">Close</button>
-        <img alt="">
-        <video controls muted loop playsinline preload="metadata" hidden></video>
-        <span class="technical-art" aria-label="Procedural tool node graph" hidden>
-            <span class="node-canvas">
-                <span class="node-line"></span><span class="node node-1"><strong>INPUT</strong><span>geometry</span></span>
-                <span class="node-line"></span><span class="node node-2"><strong>PROFILE</strong><span>curve data</span></span>
-                <span class="node-line"></span><span class="node node-3"><strong>SWEEP</strong><span>surface</span></span>
-                <span class="node-line"></span><span class="node node-4"><strong>BEVEL</strong><span>edge width</span></span>
-                <span class="node-line"></span><span class="node node-5"><strong>BOOLEAN</strong><span>cut details</span></span>
-                <span class="node-line"></span><span class="node node-6"><strong>UV</strong><span>mapping</span></span>
-                <span class="node-line"></span><span class="node node-7"><strong>EXPORT</strong><span>mesh</span></span>
-                <span class="node node-8"><strong>OUTPUT</strong><span>asset</span></span>
-            </span>
-        </span>
-    </dialog>
 
     <script>
         // The design is drawn for 1344x756; fit both dimensions so the same amount is visible on any monitor.
@@ -1131,22 +978,6 @@
             reelVideo.controls = document.fullscreenElement === reelVideo;
         });
 
-        // Hold the reel while a popup is open so two videos never decode at once.
-        let resumeReel = false;
-        const holdReel = () => {
-            resumeReel = !reelVideo.paused;
-            if (resumeReel) {
-                reelVideo.pause();
-            }
-        };
-        document.querySelectorAll('dialog').forEach((dialog) => {
-            dialog.addEventListener('close', () => {
-                if (resumeReel) {
-                    toggleReel();
-                }
-            });
-        });
-
         const filterButtons = document.querySelectorAll('.filter-button');
         const projectCards = document.querySelectorAll('.project-card');
 
@@ -1163,115 +994,6 @@
             button.addEventListener('click', () => filterProjects(button.dataset.filter));
         });
 
-        document.querySelectorAll('[data-filter-link]').forEach((link) => {
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                filterProjects(link.dataset.filterLink);
-                document.querySelector('.filters').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            });
-        });
-
-        const beautyDialog = document.querySelector('.beauty-dialog');
-        const beautyVideos = beautyDialog.querySelectorAll('video');
-        document.querySelector('[data-beauty-case-study]').addEventListener('click', (event) => {
-            event.preventDefault();
-            beautyVideos.forEach((video) => {
-                if (!video.src) {
-                    video.src = video.dataset.src;
-                }
-            });
-            holdReel();
-            beautyDialog.showModal();
-        });
-        beautyVideos.forEach((video) => {
-            video.addEventListener('play', () => {
-                beautyVideos.forEach((otherVideo) => {
-                    if (otherVideo !== video) {
-                        otherVideo.pause();
-                    }
-                });
-            });
-        });
-        const closeBeautyDialog = () => beautyDialog.close();
-        beautyDialog.querySelector('.dialog-close').addEventListener('click', closeBeautyDialog);
-        beautyDialog.addEventListener('close', () => {
-            beautyVideos.forEach((video) => {
-                video.pause();
-                video.removeAttribute('src');
-                video.load();
-            });
-        });
-        beautyDialog.addEventListener('click', (event) => {
-            if (event.target === beautyDialog) {
-                closeBeautyDialog();
-            }
-        });
-
-        const imageDialog = document.querySelector('.image-dialog');
-        const dialogImage = imageDialog.querySelector('img');
-        const dialogVideo = imageDialog.querySelector('video');
-        const dialogTechnicalArt = imageDialog.querySelector('.technical-art');
-        const closeDialog = () => imageDialog.close();
-
-        document.querySelectorAll('.project-image').forEach((button) => {
-            button.addEventListener('click', () => {
-                const media = button.dataset.media;
-                holdReel();
-                dialogVideo.pause();
-                dialogVideo.removeAttribute('src');
-                dialogVideo.hidden = true;
-                dialogImage.hidden = false;
-                dialogTechnicalArt.hidden = true;
-
-                if (button.dataset.video) {
-                    dialogVideo.src = button.dataset.video;
-                    dialogVideo.poster = media;
-                    dialogVideo.setAttribute('aria-label', button.dataset.alt);
-                    dialogImage.hidden = true;
-                    dialogVideo.hidden = false;
-                } else if (media === 'tools') {
-                    dialogImage.hidden = true;
-                    dialogTechnicalArt.hidden = false;
-                    imageDialog.showModal();
-                    return;
-                } else {
-                    dialogImage.src = media;
-                    dialogImage.alt = button.dataset.alt;
-                }
-
-                imageDialog.showModal();
-                if (!dialogVideo.hidden) {
-                    const playback = dialogVideo.play();
-                    if (playback) {
-                        playback.catch((error) => {
-                            console.error(`Unable to play ${button.dataset.alt}.`, error);
-                        });
-                    }
-                }
-            });
-        });
-
-        imageDialog.querySelector('.dialog-close').addEventListener('click', closeDialog);
-        imageDialog.addEventListener('close', () => {
-            dialogVideo.pause();
-            dialogVideo.removeAttribute('src');
-            dialogVideo.load();
-            dialogVideo.hidden = true;
-            dialogImage.hidden = false;
-            dialogTechnicalArt.hidden = true;
-            dialogImage.removeAttribute('src');
-        });
-        imageDialog.addEventListener('click', (event) => {
-            if (event.target === imageDialog) {
-                closeDialog();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && imageDialog.open) {
-                closeDialog();
-            }
-        });
     </script>
 </body>
 </html>
