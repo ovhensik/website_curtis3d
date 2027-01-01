@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="title description">
+  <title id="title">RabbitMesh image-to-3D workflow</title>
+  <desc id="description">A generic product image is processed into a three-dimensional polygon mesh.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172127"/>
+      <stop offset="1" stop-color="#101316"/>
+    </linearGradient>
+    <linearGradient id="source" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#31434d"/>
+      <stop offset="1" stop-color="#202b31"/>
+    </linearGradient>
+    <linearGradient id="model" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5aa76"/>
+      <stop offset="1" stop-color="#8b694a"/>
+    </linearGradient>
+    <clipPath id="mesh-shape">
+      <path d="M653 340 676 268 707 239 724 196 755 175 773 201 796 205 817 184 839 204 860 177 889 193 902 236 927 267 944 339 915 364 682 364Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1000" height="480" rx="14" fill="url(#background)"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="54" y="52" fill="#a5b2b9" font-size="16" letter-spacing="2">RABBITMESH</text>
+    <text x="946" y="52" text-anchor="end" fill="#7f8e96" font-size="13" letter-spacing="1">IMAGE → 3D MESH</text>
+    <rect x="48" y="82" width="386" height="302" rx="10" fill="#151a1e" stroke="#39464d"/>
+    <rect x="66" y="101" width="350" height="228" rx="6" fill="url(#source)"/>
+    <circle cx="356" cy="142" r="20" fill="#e1b987" opacity=".8"/>
+    <path d="M66 281 149 208 212 255 280 183 416 290 416 329 66 329Z" fill="#5d7780" opacity=".7"/>
+    <path d="M66 298 168 242 230 281 311 225 416 285 416 329 66 329Z" fill="#344850"/>
+    <ellipse cx="242" cy="306" rx="81" ry="12" fill="#11171a" opacity=".7"/>
+    <path d="M205 187h75v30l27 23v62c0 25-21 39-65 39s-65-14-65-39v-62l28-23Z" fill="url(#model)" stroke="#f0c899" stroke-width="2"/>
+    <path d="M213 180h59v15h-59zM220 164h45v17h-45z" fill="#c29460" stroke="#e2bb8a" stroke-width="2"/>
+    <path d="M182 242h124M177 265h134M177 289h134M184 311h120" stroke="#f2d0a6" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M207 218v121M229 218v123M252 218v123M275 218v121" stroke="#f2d0a6" stroke-opacity=".28" stroke-width="2"/>
+    <text x="68" y="357" fill="#d9dfe2" font-size="13" letter-spacing="1">SINGLE IMAGE</text>
+    <text x="414" y="357" text-anchor="end" fill="#87949b" font-size="12">background removal</text>
+    <path d="M458 232h78m-18-18 18 18-18 18" fill="none" stroke="#89a5af" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="566" y="82" width="386" height="302" rx="10" fill="#151a1e" stroke="#39464d"/>
+    <path d="M653 340 676 268 707 239 724 196 755 175 773 201 796 205 817 184 839 204 860 177 889 193 902 236 927 267 944 339 915 364 682 364Z" fill="url(#model)" opacity=".85"/>
+    <g clip-path="url(#mesh-shape)" fill="none" stroke="#f2d6ae" stroke-opacity=".68" stroke-width="1.5">
+      <path d="M640 205 955 205M640 225 955 225M640 247 955 247M640 270 955 270M640 294 955 294M640 320 955 320M640 346 955 346M640 372 955 372"/>
+      <path d="M665 160 665 390M693 160 693 390M721 160 721 390M749 160 749 390M777 160 777 390M805 160 805 390M833 160 833 390M861 160 861 390M889 160 889 390M917 160 917 390M945 160 945 390"/>
+      <path d="m665 205 82 22 30-22 28 25 54-25 58 22 28-22M665 247l56 23 56-23 56 23 56-23 56 23M665 294l56-24 56 24 56-24 56 24 56-24M665 346l82-28 56 28 56-28 86 28"/>
+    </g>
+    <path d="M653 340 676 268 707 239 724 196 755 175 773 201 796 205 817 184 839 204 860 177 889 193 902 236 927 267 944 339 915 364 682 364Z" fill="none" stroke="#f3d9b5" stroke-width="2"/>
+    <text x="586" y="357" fill="#d9dfe2" font-size="13" letter-spacing="1">OPTIMIZED MESH</text>
+    <text x="932" y="357" text-anchor="end" fill="#87949b" font-size="12">OBJ export</text>
+    <text x="500" y="434" text-anchor="middle" fill="#829099" font-size="13" letter-spacing="1">HUNYUAN3D-2  ·  CUDA  ·  PYTHON</text>
+  </g>
+</svg>

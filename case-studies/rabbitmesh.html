@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0e10">
+    <meta name="description" content="RabbitMesh is a Python application that generates optimized 3D meshes from images using Hunyuan3D-2.">
+    <title>RabbitMesh — Image-to-3D Mesh Generator | David Curtis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-start">
+                <a class="back-button" href="../index.html#portfolio">← Back to Portfolio</a>
+                <div class="brand">
+                    <a class="brand-name" href="../index.html">DAVID CURTIS</a>
+                    <span class="brand-trail">Portfolio / Technical Tools / Case Study</span>
+                </div>
+            </div>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="https://www.artstation.com/davidcurtis/" target="_blank" rel="noreferrer">3D Portfolio</a>
+                <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="../David_Curtis_Resume.pdf">Resume</a>
+                <a href="#contact">Contact</a>
+                <span class="availability">Available for Projects</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <p class="kicker">Case Study // Technical Tools</p>
+        <h1>RabbitMesh — Image-to-3D Mesh Generator</h1>
+        <p class="subtitle">A lightweight Python application that turns a single image into an editable, optimized 3D mesh.</p>
+
+        <dl class="meta">
+            <div><dt>Role</dt><dd>Developer</dd></div>
+            <div><dt>Tools Used</dt><dd>Python, Hunyuan3D-2, CUDA</dd></div>
+            <div><dt>Context</dt><dd>Open-Source Desktop Tool</dd></div>
+            <div><dt>Deliverables</dt><dd>GUI, CLI, Browser Integration</dd></div>
+        </dl>
+
+        <figure>
+            <div class="hero hero--single">
+                <img class="contain" src="../rabbitmesh-workflow.svg" alt="RabbitMesh workflow diagram showing a source image, image preprocessing, and an optimized 3D mesh">
+            </div>
+            <figcaption class="hero-caption">A single image enters the pipeline; an optimized mesh is ready to export as OBJ.</figcaption>
+        </figure>
+
+        <div class="breakdown">
+            <section>
+                <h2><span>01 //</span> Image-to-Mesh Pipeline</h2>
+                <p>RabbitMesh preprocesses a single image, removes its background with rembg, and generates a 3D shape with Tencent's Hunyuan3D-2 model. A post-processing pass removes floating and degenerate geometry, then reduces the mesh to a configurable face count for export.</p>
+            </section>
+            <section>
+                <h2><span>02 //</span> Tunable Workflow</h2>
+                <ol class="steps">
+                    <li><strong>INPUT</strong>Choose an image in the desktop GUI or pass it to the command line.</li>
+                    <li><strong>CONTROL</strong>Adjust diffusion steps, octree resolution, and maximum faces.</li>
+                    <li><strong>GENERATE</strong>Run the Hunyuan3D-2 pipeline with CUDA acceleration.</li>
+                    <li><strong>EXPORT</strong>Clean up and reduce geometry, then save an OBJ mesh.</li>
+                </ol>
+                <p style="margin-top: 12px">The project also includes a Chrome/Edge extension and Windows context-menu integration for sending images directly to the app.</p>
+                <p style="margin-top: 12px"><a class="back-button" href="https://github.com/ovhensik/RabbitMesh" target="_blank" rel="noreferrer">Explore RabbitMesh on GitHub ↗</a></p>
+            </section>
+        </div>
+
+        <footer id="contact" class="site-footer">
+            <span>Interested in working together?</span>
+            <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">Get in touch on GitHub ↗</a>
+        </footer>
+    </main>
+    <script src="../case-study.js"></script>
+</body>
+</html>

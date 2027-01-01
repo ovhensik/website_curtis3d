@@ -565,95 +565,6 @@
             flex: 0 0 auto;
         }
 
-        .technical-art {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #11171b;
-            background-image:
-                linear-gradient(rgba(103, 134, 148, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(103, 134, 148, 0.08) 1px, transparent 1px),
-                radial-gradient(ellipse at 68% 42%, #253b48 0, #17242c 35%, #101619 75%);
-            background-size: 22px 22px, 22px 22px, auto;
-        }
-
-        .node-canvas {
-            position: absolute;
-            inset: 14% 12%;
-            display: grid;
-            grid-template-columns: 1fr 0.2fr 1fr 0.2fr 1fr;
-            grid-template-rows: repeat(3, 1fr);
-            align-items: center;
-            gap: 5px;
-            transform: perspective(500px) rotateY(-7deg) rotateX(3deg);
-        }
-
-        .node {
-            z-index: 1;
-            padding: 7px 5px;
-            border: 1px solid #496171;
-            border-radius: 4px;
-            background: linear-gradient(145deg, #263a46, #18262e);
-            box-shadow: 0 5px 15px #080c0f80;
-        }
-
-        .node:nth-child(2),
-        .node:nth-child(4),
-        .node:nth-child(6) {
-            border-color: #786e52;
-            background: linear-gradient(145deg, #554a32, #29271f);
-        }
-
-        .node:nth-child(3),
-        .node:nth-child(7) {
-            border-color: #526e61;
-            background: linear-gradient(145deg, #2c493b, #192a24);
-        }
-
-        .node strong,
-        .node span {
-            display: block;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .node strong {
-            color: #e0e5e8;
-            font: 7px "DM Mono", monospace;
-        }
-
-        .node span {
-            margin-top: 3px;
-            color: #a8b5bd;
-            font: 5px "DM Mono", monospace;
-        }
-
-        .node-1 { grid-area: 1 / 1; }
-        .node-2 { grid-area: 1 / 3; }
-        .node-3 { grid-area: 1 / 5; }
-        .node-4 { grid-area: 2 / 2; }
-        .node-5 { grid-area: 2 / 4; }
-        .node-6 { grid-area: 3 / 1; }
-        .node-7 { grid-area: 3 / 3; }
-        .node-8 { grid-area: 3 / 5; }
-
-        .node-line {
-            height: 1px;
-            background: #829ba8;
-            box-shadow: 0 0 4px #7399aa;
-        }
-
-        .node-line:nth-child(1) { grid-area: 1 / 2; transform: rotate(12deg); }
-        .node-line:nth-child(3) { grid-area: 1 / 4; transform: rotate(-12deg); }
-        .node-line:nth-child(5) { grid-area: 2 / 1; transform: rotate(-22deg); }
-        .node-line:nth-child(7) { grid-area: 2 / 3; transform: rotate(15deg); }
-        .node-line:nth-child(9) { grid-area: 2 / 5; transform: rotate(22deg); }
-        .node-line:nth-child(11) { grid-area: 3 / 2; transform: rotate(-15deg); }
-        .node-line:nth-child(13) { grid-area: 3 / 4; transform: rotate(12deg); }
-
         @media (max-width: 900px) {
             .showreel {
                 grid-template-columns: minmax(0, 560px);
@@ -924,27 +835,29 @@
             </article>
 
             <article class="project-card" data-category="tools">
-                <a class="project-image" href="case-studies/procedural-tools.html" aria-label="View Procedural Hard Surface Tool case study">
-                    <span class="technical-art" aria-hidden="true">
-                        <span class="node-canvas">
-                            <span class="node-line"></span><span class="node node-1"><strong>INPUT</strong><span>geometry</span></span>
-                            <span class="node-line"></span><span class="node node-2"><strong>PROFILE</strong><span>curve data</span></span>
-                            <span class="node-line"></span><span class="node node-3"><strong>SWEEP</strong><span>surface</span></span>
-                            <span class="node-line"></span><span class="node node-4"><strong>BEVEL</strong><span>edge width</span></span>
-                            <span class="node-line"></span><span class="node node-5"><strong>BOOLEAN</strong><span>cut details</span></span>
-                            <span class="node-line"></span><span class="node node-6"><strong>UV</strong><span>mapping</span></span>
-                            <span class="node-line"></span><span class="node node-7"><strong>EXPORT</strong><span>mesh</span></span>
-                            <span class="node node-8"><strong>OUTPUT</strong><span>asset</span></span>
-                        </span>
-                    </span>
+                <a class="project-image" href="case-studies/usd-brep-viewport.html" aria-label="View USD BRep Viewport for Visual Studio case study">
+                    <img src="vs-brep-viewport-preview.png" alt="Visual Studio showing the USD BRep Viewport with a shaded muzzle brake model">
                 </a>
                 <div class="card-copy">
                     <div class="card-heading">
-                        <h2>Procedural Hard Surface Tool — Python &amp; Houdini</h2>
+                        <h2>USD BRep Viewport for Visual Studio</h2>
                     </div>
-                    <p class="card-meta"><span>Technical Tools · Python / Houdini Pipeline</span><a class="card-link" href="case-studies/procedural-tools.html">View Case Study →</a></p>
+                    <p class="card-meta"><span>Technical Tools · USD BRep / Visual Studio</span><a class="card-link" href="case-studies/usd-brep-viewport.html">View Case Study →</a></p>
                 </div>
             </article>
+
+            <article class="project-card" data-category="tools">
+                <a class="project-image" href="case-studies/rabbitmesh.html" aria-label="View RabbitMesh image-to-3D tool case study">
+                    <img src="rabbitmesh-workflow.svg" alt="Diagram showing an image converted into an optimized 3D mesh">
+                </a>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>RabbitMesh — Image-to-3D Mesh Generator</h2>
+                    </div>
+                    <p class="card-meta"><span>Technical Tools · Python / AI 3D Workflow</span><a class="card-link" href="case-studies/rabbitmesh.html">View Case Study →</a></p>
+                </div>
+            </article>
+
         </section>
         <footer id="contact" class="site-footer">
             <span>Interested in working together?</span>

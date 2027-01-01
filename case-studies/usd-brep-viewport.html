@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0e10">
+    <meta name="description" content="USD BRep Viewport is a Visual Studio extension for running USD BRep Python scripts and previewing tessellated models.">
+    <title>USD BRep Viewport for Visual Studio — David Curtis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-start">
+                <a class="back-button" href="../index.html#portfolio">← Back to Portfolio</a>
+                <div class="brand">
+                    <a class="brand-name" href="../index.html">DAVID CURTIS</a>
+                    <span class="brand-trail">Portfolio / Technical Tools / Case Study</span>
+                </div>
+            </div>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="https://www.artstation.com/davidcurtis/" target="_blank" rel="noreferrer">3D Portfolio</a>
+                <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="../David_Curtis_Resume.pdf">Resume</a>
+                <a href="#contact">Contact</a>
+                <span class="availability">Available for Projects</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <p class="kicker">Case Study // Technical Tools</p>
+        <h1>USD BRep Viewport for Visual Studio</h1>
+        <p class="subtitle">A dockable Visual Studio extension for running USD BRep Python scripts and previewing their models as interactive tessellated meshes.</p>
+
+        <dl class="meta">
+            <div><dt>Role</dt><dd>Extension Developer</dd></div>
+            <div><dt>Tools Used</dt><dd>Visual Studio, Python, NVIDIA USD BRep</dd></div>
+            <div><dt>Context</dt><dd>Windows x64 Prototype</dd></div>
+            <div><dt>Deliverables</dt><dd>Script Runner, Dockable Viewport, Wireframe</dd></div>
+        </dl>
+
+        <figure>
+            <div class="hero hero--single">
+                <img src="../vs-brep-viewport-preview.png" alt="Visual Studio editor with a Python muzzle brake model script beside the USD BRep Viewport displaying the shaded model">
+            </div>
+            <figcaption class="hero-caption">Run the active Python script and inspect its returned Brep in a dockable viewport.</figcaption>
+        </figure>
+
+        <div class="breakdown">
+            <section>
+                <h2><span>01 //</span> Script-to-Viewport Workflow</h2>
+                <p>The extension runs the active, saved Python file against a local NVIDIA USD BRep build. The script assigns a Brep or list of Breps to <code>result</code>; a Python worker tessellates the returned geometry and passes it to the Visual Studio tool window for display.</p>
+            </section>
+            <section>
+                <h2><span>02 //</span> Interactive Preview</h2>
+                <ol class="steps">
+                    <li><strong>RUN</strong>Save and run the active Python document from the viewport.</li>
+                    <li><strong>ORBIT</strong>Drag with the left mouse button and scroll to zoom.</li>
+                    <li><strong>INSPECT</strong>Toggle wireframe to see the viewport tessellation over the shaded model.</li>
+                    <li><strong>STATUS</strong>Read run status and script errors in the viewport.</li>
+                </ol>
+                <p style="margin-top: 12px">USD BRep retains the exact modeling geometry; the viewport is a read-only tessellated preview. Its wireframe shows polygon tessellation edges, not the underlying exact CAD edges.</p>
+                <p style="margin-top: 12px"><a class="back-button" href="https://github.com/ovhensik/VS_BRep_Viewport" target="_blank" rel="noreferrer">Explore the extension on GitHub ↗</a></p>
+            </section>
+        </div>
+
+        <footer id="contact" class="site-footer">
+            <span>Interested in working together?</span>
+            <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">Get in touch on GitHub ↗</a>
+        </footer>
+    </main>
+    <script src="../case-study.js"></script>
+</body>
+</html>
