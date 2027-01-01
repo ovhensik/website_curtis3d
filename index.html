@@ -410,6 +410,18 @@
             transition: border-color 180ms ease, transform 180ms ease;
         }
 
+        .project-card-link {
+            display: block;
+            height: 100%;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .project-card-link:focus-visible {
+            outline: 2px solid #8d969f;
+            outline-offset: -3px;
+        }
+
         .project-card:hover {
             transform: translateY(-2px);
             border-color: #45494e;
@@ -539,8 +551,8 @@
             white-space: nowrap;
         }
 
-        .card-link:hover,
-        .card-link:focus-visible {
+        .project-card-link:hover .card-link,
+        .project-card-link:focus-visible .card-link {
             color: #fff;
             text-decoration: underline;
         }
@@ -758,104 +770,118 @@
 
         <section id="portfolio" class="project-grid" aria-label="Selected portfolio projects">
             <article class="project-card" data-category="beauty">
-                <a class="project-image portrait-preview beauty-preview" href="case-studies/beauty.html" aria-label="View Commercial Beauty and Fragrance case study">
-                    <span class="project-triptych" aria-hidden="true">
-                        <img src="poster-perfume-beauty.jpg" alt="" fetchpriority="high">
-                        <img src="poster-pearlescent-perfume.jpg" alt="" loading="lazy">
-                        <img src="poster-minimalist-perfume.jpg" alt="" loading="lazy">
-                    </span>
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>Commercial Beauty &amp; Fragrance Concept</h2>
+                <a class="project-card-link" href="case-studies/beauty.html" aria-label="View Commercial Beauty and Fragrance case study">
+                    <div class="project-image portrait-preview beauty-preview">
+                        <span class="project-triptych" aria-hidden="true">
+                            <img src="poster-perfume-beauty.jpg" alt="" fetchpriority="high">
+                            <img src="poster-pearlescent-perfume.jpg" alt="" loading="lazy">
+                            <img src="poster-minimalist-perfume.jpg" alt="" loading="lazy">
+                        </span>
                     </div>
-                    <p class="card-meta"><span>Commercial Beauty · Hard Surface Render</span><a class="card-link" href="case-studies/beauty.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>Commercial Beauty &amp; Fragrance Concept</h2>
+                        </div>
+                        <p class="card-meta"><span>Commercial Beauty · Hard Surface Render</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
             <article class="project-card" data-category="product">
-                <a class="project-image" href="case-studies/automotive.html" aria-label="View Automotive Product Visualization case study">
-                    <img src="poster-ferrari.jpg" alt="White performance car in a cinematic automotive scene" fetchpriority="high">
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>High-Energy Product Visualization — Automotive Study</h2>
+                <a class="project-card-link" href="case-studies/automotive.html" aria-label="View Automotive Product Visualization case study">
+                    <div class="project-image">
+                        <img src="poster-ferrari.jpg" alt="White performance car in a cinematic automotive scene" fetchpriority="high">
                     </div>
-                    <p class="card-meta"><span>Product Visualization · Automotive · Sub-D</span><a class="card-link" href="case-studies/automotive.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>High-Energy Product Visualization — Automotive Study</h2>
+                        </div>
+                        <p class="card-meta"><span>Product Visualization · Automotive · Sub-D</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
             <article class="project-card" data-category="fashion">
-                <a class="project-image portrait-preview apparel-preview" href="case-studies/apparel.html" aria-label="View Technical Apparel case study">
-                    <span class="project-triptych" aria-hidden="true">
-                        <img src="jacket_neon_01_v3.png" alt="" fetchpriority="high">
-                        <img src="jacket_red_02.png" alt="" loading="lazy">
-                        <img src="jacket_02_colored.png" alt="" loading="lazy">
-                    </span>
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>Technical Apparel — Black Jacket with Neon-Green Piping</h2>
+                <a class="project-card-link" href="case-studies/apparel.html" aria-label="View Technical Apparel case study">
+                    <div class="project-image portrait-preview apparel-preview">
+                        <span class="project-triptych" aria-hidden="true">
+                            <img src="jacket_neon_01_v3.png" alt="" fetchpriority="high">
+                            <img src="jacket_red_02.png" alt="" loading="lazy">
+                            <img src="jacket_02_colored.png" alt="" loading="lazy">
+                        </span>
                     </div>
-                    <p class="card-meta"><span>Fashion &amp; Apparel · 3D Garment Construction</span><a class="card-link" href="case-studies/apparel.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>Technical Apparel — Black Jacket with Neon-Green Piping</h2>
+                        </div>
+                        <p class="card-meta"><span>Fashion &amp; Apparel · 3D Garment Construction</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
             <article class="project-card" data-category="toy">
-                <a class="project-image" href="case-studies/warthog.html" aria-label="View Warthog Toy Design case study">
-                    <img src="warthog_promo.png" alt="Promotional render of a Warthog building set" loading="lazy">
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>Toy Design Concepts — Warthog Assembly &amp; Collector Packaging</h2>
+                <a class="project-card-link" href="case-studies/warthog.html" aria-label="View Warthog Toy Design case study">
+                    <div class="project-image">
+                        <img src="warthog_promo.png" alt="Promotional render of a Warthog building set" loading="lazy">
                     </div>
-                    <p class="card-meta"><span>Toy Design · Packaging &amp; Instruction Booklet</span><a class="card-link" href="case-studies/warthog.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>Toy Design Concepts — Warthog Assembly &amp; Collector Packaging</h2>
+                        </div>
+                        <p class="card-meta"><span>Toy Design · Packaging &amp; Instruction Booklet</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
             <article class="project-card" data-category="gaming">
-                <a class="project-image" href="case-studies/gaming-ui.html" aria-label="View Gaming and UI iconography case study">
-                    <span class="icon-grid-preview" aria-hidden="true">
-                        <img src="High_Value_Amulet.png" alt="" loading="lazy">
-                        <img src="Low_Value_Coffin.png" alt="" loading="lazy">
-                        <img src="Low_Value_Lips.png" alt="" loading="lazy">
-                        <img src="Low_Value_Winged_Black_Heart.png" alt="" loading="lazy">
-                        <img src="Mid_Value_Dagger.png" alt="" loading="lazy">
-                        <img src="Mid_Value_Ring.png" alt="" loading="lazy">
-                        <img src="Royals.png" alt="" loading="lazy">
-                        <img src="High_Value_Amulet.png" alt="" loading="lazy">
-                    </span>
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>Gaming &amp; UI — Iconography &amp; Asset Design</h2>
+                <a class="project-card-link" href="case-studies/gaming-ui.html" aria-label="View Gaming and UI iconography case study">
+                    <div class="project-image">
+                        <span class="icon-grid-preview" aria-hidden="true">
+                            <img src="High_Value_Amulet.png" alt="" loading="lazy">
+                            <img src="Low_Value_Coffin.png" alt="" loading="lazy">
+                            <img src="Low_Value_Lips.png" alt="" loading="lazy">
+                            <img src="Low_Value_Winged_Black_Heart.png" alt="" loading="lazy">
+                            <img src="Mid_Value_Dagger.png" alt="" loading="lazy">
+                            <img src="Mid_Value_Ring.png" alt="" loading="lazy">
+                            <img src="Royals.png" alt="" loading="lazy">
+                            <img src="High_Value_Amulet.png" alt="" loading="lazy">
+                        </span>
                     </div>
-                    <p class="card-meta"><span>Gaming &amp; UI · Iconography &amp; Symbol Sets</span><a class="card-link" href="case-studies/gaming-ui.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>Gaming &amp; UI — Iconography &amp; Asset Design</h2>
+                        </div>
+                        <p class="card-meta"><span>Gaming &amp; UI · Iconography &amp; Symbol Sets</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
             <article class="project-card" data-category="tools">
-                <a class="project-image" href="case-studies/usd-brep-viewport.html" aria-label="View USD BRep Viewport for Visual Studio case study">
-                    <img src="vs-brep-viewport-preview.png" alt="Visual Studio showing the USD BRep Viewport with a shaded muzzle brake model">
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>USD BRep Viewport for Visual Studio</h2>
+                <a class="project-card-link" href="case-studies/usd-brep-viewport.html" aria-label="View USD BRep Viewport for Visual Studio case study">
+                    <div class="project-image">
+                        <img src="vs-brep-viewport-preview.png" alt="Visual Studio showing the USD BRep Viewport with a shaded muzzle brake model">
                     </div>
-                    <p class="card-meta"><span>Technical Tools · USD BRep / Visual Studio</span><a class="card-link" href="case-studies/usd-brep-viewport.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>USD BRep Viewport for Visual Studio</h2>
+                        </div>
+                        <p class="card-meta"><span>Technical Tools · USD BRep / Visual Studio</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
             <article class="project-card" data-category="tools">
-                <a class="project-image" href="case-studies/rabbitmesh.html" aria-label="View RabbitMesh image-to-3D tool case study">
-                    <img src="rabbitmesh-workflow.svg" alt="Diagram showing an image converted into an optimized 3D mesh">
-                </a>
-                <div class="card-copy">
-                    <div class="card-heading">
-                        <h2>RabbitMesh — Image-to-3D Mesh Generator</h2>
+                <a class="project-card-link" href="case-studies/rabbitmesh.html" aria-label="View RabbitMesh image-to-3D tool case study">
+                    <div class="project-image">
+                        <img src="rabbitmesh-workflow.svg" alt="Diagram showing an image converted into an optimized 3D mesh">
                     </div>
-                    <p class="card-meta"><span>Technical Tools · Python / AI 3D Workflow</span><a class="card-link" href="case-studies/rabbitmesh.html">View Case Study →</a></p>
-                </div>
+                    <div class="card-copy">
+                        <div class="card-heading">
+                            <h2>RabbitMesh — Image-to-3D Mesh Generator</h2>
+                        </div>
+                        <p class="card-meta"><span>Technical Tools · Python / AI 3D Workflow</span><span class="card-link">View Case Study →</span></p>
+                    </div>
+                </a>
             </article>
 
         </section>
