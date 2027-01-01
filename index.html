@@ -733,8 +733,8 @@
         <div class="showreel-media">
         <div class="showreel-player">
         <div class="showreel-stage">
-        <video class="showreel-video" autoplay muted loop playsinline preload="metadata" poster="poster-intro.jpg" aria-label="David Curtis 3D showreel">
-            <source src="background.mp4" type="video/mp4">
+        <video class="showreel-video" autoplay muted playsinline preload="metadata" poster="poster-intro.jpg" aria-label="David Curtis 3D showreel">
+            <source src="promo-v950-expansion.mp4" type="video/mp4">
         </video>
         </div>
         <div class="showreel-bar">
@@ -753,7 +753,7 @@
             </button>
         </div>
         </div>
-        <p class="showreel-credit">Prompted with Krea and LTX 2.5</p>
+        <p class="showreel-credit">Destiny 2 · Star Wars Expansion</p>
         </div>
     </section>
 
@@ -905,6 +905,66 @@
         const reelPlay = document.querySelector('.reel-play');
         const reelProgress = document.querySelector('.reel-progress');
         const reelMute = document.querySelector('.reel-mute');
+        const reelPlaylist = [
+            { src: 'promo-v950-expansion.mp4', poster: 'poster-intro.jpg', credit: 'Destiny 2 · Star Wars Expansion', duration: 4.116667 },
+            { src: 'destiny-guardian-games-promo.mp4', poster: 'poster-guardian-games.jpg', credit: 'Destiny 2 · Guardian Games', duration: 6 },
+            { src: 'background.mp4', poster: 'poster-background.jpg', credit: 'Prompted with Krea and LTX 2.5', duration: 63.125 }
+        ];
+        const reelCredit = document.querySelector('.showreel-credit');
+        let reelIndex = 0;
+        let pendingReelSeek = null;
+
+        const totalReelDuration = () => reelPlaylist.reduce((total, clip) => total + clip.duration, 0);
+        const updateReelProgress = () => {
+            if (pendingReelSeek !== null) {
+                return;
+            }
+            const elapsedBeforeClip = reelPlaylist
+                .slice(0, reelIndex)
+                .reduce((total, clip) => total + clip.duration, 0);
+            const currentTime = Number.isFinite(reelVideo.currentTime) ? reelVideo.currentTime : 0;
+            const fraction = Math.min(1, (elapsedBeforeClip + currentTime) / totalReelDuration());
+            reelProgress.value = fraction * 1000;
+            reelProgress.style.setProperty('--progress', `${fraction * 100}%`);
+        };
+        const setReelClip = (index, time, resumePlayback) => {
+            reelIndex = index;
+            reelCredit.textContent = reelPlaylist[index].credit;
+            pendingReelSeek = time;
+            const elapsedBeforeClip = reelPlaylist
+                .slice(0, index)
+                .reduce((total, clip) => total + clip.duration, 0);
+            const fraction = Math.min(1, (elapsedBeforeClip + time) / totalReelDuration());
+            reelProgress.value = fraction * 1000;
+            reelProgress.style.setProperty('--progress', `${fraction * 100}%`);
+            reelVideo.poster = reelPlaylist[index].poster;
+            reelVideo.src = reelPlaylist[index].src;
+            reelVideo.load();
+            if (resumePlayback) {
+                reelVideo.play().catch((error) => console.error('Unable to continue the showreel playlist.', error));
+            }
+        };
+        const seekReel = (fraction) => {
+            const duration = totalReelDuration();
+            const targetTime = Math.min(duration, Math.max(0, fraction * duration));
+            let targetIndex = 0;
+            let clipStart = 0;
+            while (targetIndex < reelPlaylist.length - 1 && targetTime >= clipStart + reelPlaylist[targetIndex].duration) {
+                clipStart += reelPlaylist[targetIndex].duration;
+                targetIndex += 1;
+            }
+            const clipTime = Math.min(targetTime - clipStart, reelPlaylist[targetIndex].duration);
+            if (targetIndex === reelIndex) {
+                if (reelVideo.readyState >= HTMLMediaElement.HAVE_METADATA) {
+                    pendingReelSeek = null;
+                    reelVideo.currentTime = clipTime;
+                } else {
+                    pendingReelSeek = clipTime;
+                }
+                return;
+            }
+            setReelClip(targetIndex, clipTime, !reelVideo.paused);
+        };
 
         const toggleReel = () => {
             if (reelVideo.paused) {
@@ -918,10 +978,22 @@
             reelPlay.setAttribute('aria-label', reelVideo.paused ? 'Play showreel' : 'Pause showreel');
         };
         const showReelDuration = () => {
-            const seconds = Math.round(reelVideo.duration);
+            if (Number.isFinite(reelVideo.duration) && reelVideo.duration > 0) {
+                reelPlaylist[reelIndex].duration = reelVideo.duration;
+            }
+            if (pendingReelSeek !== null) {
+                reelVideo.currentTime = Math.min(pendingReelSeek, reelVideo.duration);
+                pendingReelSeek = null;
+            }
+            const seconds = Math.round(totalReelDuration());
             const clock = [Math.floor(seconds / 60), seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
             document.querySelector('.reel-duration').textContent = `· ${clock}`;
+            updateReelProgress();
         };
+
+        reelVideo.addEventListener('ended', () => {
+            setReelClip((reelIndex + 1) % reelPlaylist.length, 0, true);
+        });
 
         reelPlay.addEventListener('click', toggleReel);
         reelVideo.addEventListener('click', () => {
@@ -935,18 +1007,11 @@
         // Autoplay can start before this script attaches its listeners.
         showReelState();
         reelVideo.addEventListener('loadedmetadata', showReelDuration);
-        if (reelVideo.readyState >= HTMLMediaElement.HAVE_METADATA) {
-            showReelDuration();
-        }
-        reelVideo.addEventListener('timeupdate', () => {
-            const fraction = reelVideo.currentTime / reelVideo.duration || 0;
-            reelProgress.value = fraction * 1000;
-            reelProgress.style.setProperty('--progress', `${fraction * 100}%`);
-        });
+        showReelDuration();
+        reelVideo.addEventListener('timeupdate', updateReelProgress);
         reelProgress.addEventListener('input', () => {
-            if (reelVideo.duration) {
-                reelVideo.currentTime = (reelProgress.value / 1000) * reelVideo.duration;
-            }
+            reelProgress.style.setProperty('--progress', `${reelProgress.value / 10}%`);
+            seekReel(reelProgress.value / 1000);
         });
         reelMute.addEventListener('click', () => {
             reelVideo.muted = !reelVideo.muted;
