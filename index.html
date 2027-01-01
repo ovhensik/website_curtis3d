@@ -1,388 +1,632 @@
-    
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Curtis</title>
-    <link rel="preload" href="poster-intro.jpg?v=20261227" as="image">
+    <meta name="theme-color" content="#0c0e10">
+    <meta name="description" content="David Curtis is a 3D hard surface artist and technical toolmaker creating mechanical assets, procedural production tools, and 3D product visualizations.">
+    <title>David Curtis — 3D Artist &amp; Technical Toolmaker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Stompy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, Arial, sans-serif;
+            color: #f0f1f2;
+            background: #0a0c10;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            --muted: #9a9da2;
+            --line: #292c30;
+            --panel: #15171a;
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
         html {
-            background: #000;
-            overflow-x: clip;
-            scroll-snap-type: y mandatory;
+            min-width: 320px;
             scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Stompy', monospace;
-            background: transparent;
-            min-height: 100vh;
-        }
-
-        .container {
-            text-align: center;
-            width: min(100%, 1600px);
-            margin: 0 auto;
-        }
-
-        .page-section {
-            min-height: 100vh;
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 32px 0;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-        }
-
-        .intro-section {
-            position: relative;
-            isolation: isolate;
-        }
-
-        .intro-media {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            z-index: 0;
-            width: 100vw;
-            height: 42.857vw;
-            transform: translate(-50%, -50%);
-            isolation: isolate;
-        }
-
-        .intro-media::before {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            z-index: 0;
-            background: rgba(0, 0, 0, var(--intro-fade, 0.35));
-            pointer-events: none;
-        }
-
-        .intro-video {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-
-        .intro {
-            position: relative;
-            z-index: 1;
-        }
-
-        .intro-credit {
-            position: absolute;
-            top: calc(100% + 12px);
-            left: 0;
-            z-index: 1;
-            width: 100%;
             margin: 0;
-            padding: 0 24px;
-            color: #f8f9fa;
-            font-size: 0.9em;
-            line-height: 1.2;
-            text-align: right;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-            pointer-events: none;
         }
 
-        .page-indicators {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            z-index: 10;
-            display: flex;
+        .site-header,
+        .showreel,
+        .page {
+            zoom: var(--ui-scale, 1);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header {
+            height: 46px;
+            border-bottom: 1px solid #181a1e;
+            background: #0c0e12;
+        }
+
+        .showreel {
+            display: grid;
+            grid-template-columns: minmax(0, 468px) minmax(0, 638px);
             align-items: center;
-            gap: 10px;
-            transform: translateX(-50%);
+            min-height: 436px;
+            padding: 24px 20px 24px max(20px, 50% - 468px);
+            border-bottom: 1px solid #181a1e;
+            background: #0c0e12;
         }
 
-        .page-indicator {
-            display: block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(248, 249, 250, 0.35);
-            transition: background-color 0.2s ease, transform 0.2s ease;
+        .showreel-player {
+            overflow: hidden;
+            border: 1px solid #2a2d31;
+            border-radius: 9px;
+            background: #15171a;
         }
 
-        .page-indicator[aria-current="page"] {
-            background: #f8f9fa;
-            transform: scale(1.25);
-        }
-
-        .page-indicator:focus-visible {
-            outline: 2px solid #f8f9fa;
-            outline-offset: 4px;
-        }
-
-        .project-video {
-            display: block;
-            width: min(1800px, 90vw, 140vh);
-            height: auto;
-            margin: 0 auto 18px;
-        }
-
-        .clothing-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            width: min(1280px, 95vw);
-            margin: 0 auto;
-            align-items: start;
-        }
-
-        .commercial-beauty-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            width: min(1100px, 95vw);
-            align-items: center;
-        }
-
-        .commercial-beauty-gallery img,
-        .commercial-beauty-gallery video {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: min(68vh, 760px);
-            object-fit: contain;
-        }
-
-        .toys-collectibles-gallery {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 16px;
-            width: min(1600px, 95vw);
-            align-items: center;
-        }
-
-        .toys-collectibles-gallery img {
-            display: block;
-            width: 100%;
-            height: min(56vh, 650px);
-            object-fit: contain;
-        }
-
-        .toy-design-gallery {
-            display: grid;
-            grid-template-columns: minmax(0, 2.06fr) minmax(0, 1fr);
-            gap: 16px;
-            width: min(2800px, calc(180vh + 16px), 95vw);
-            height: min(68vh, 1200px);
-        }
-
-        .toy-design-gallery > .toy-design-promo {
-            width: 100%;
-            height: auto;
-            max-height: 100%;
-            min-width: 0;
-            min-height: 0;
-            align-self: center;
-        }
-
-        .toy-design-supporting-gallery {
-            display: grid;
-            grid-template-rows: repeat(2, minmax(0, 1fr));
-            align-self: center;
-            gap: 16px;
-            width: 100%;
-            max-height: 100%;
-            aspect-ratio: 0.866 / 1;
-        }
-
-        .toy-design-gallery img,
-        .toy-design-gallery video {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .toy-carousel {
-            position: relative;
-            width: 100%;
-        }
-
-        .toy-carousel-slides {
-            display: flex;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-        }
-
-        .toy-carousel-slides::-webkit-scrollbar {
-            display: none;
-        }
-
-        .toy-carousel-slide {
-            display: flex;
-            flex: 0 0 100%;
-            min-width: 0;
-            align-items: center;
-            justify-content: center;
-            padding: 0 56px;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-        }
-
-        .toy-carousel-slide > .toy-design-gallery,
-        .toy-carousel-slide > .toys-collectibles-gallery {
-            min-width: 0;
-            max-width: 100%;
-        }
-
-        .toy-carousel-arrow {
-            position: absolute;
-            top: 50%;
-            width: 52px;
-            height: 52px;
-            padding: 0;
-            transform: translateY(-50%);
-            color: #f8f9fa;
-            background: transparent;
-            border: 0;
-            cursor: pointer;
-            font: inherit;
-            font-size: 3em;
-        }
-
-        .toy-carousel-arrow:first-child {
-            left: 0;
-        }
-
-        .toy-carousel-arrow:last-child {
-            right: 0;
-        }
-
-        .toy-carousel-arrow:disabled {
-            opacity: 0.35;
-            cursor: default;
-        }
-
-        .toy-carousel-arrow:focus-visible {
-            outline: 2px solid #f8f9fa;
-            outline-offset: 4px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .toy-carousel-slides {
-                scroll-behavior: auto;
-            }
-        }
-
-        .igaming-gallery {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            width: min(1280px, 95vw);
-            align-items: center;
-        }
-
-        .clothing-image-button {
-            display: block;
-            width: 100%;
-            padding: 0;
-            border: 0;
-            background: none;
-            cursor: zoom-in;
-        }
-
-        .clothing-gallery img,
-        .clothing-gallery video {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 58vh;
-            object-fit: contain;
-        }
-
-        .apparel-image-button {
-            position: relative;
-            height: min(58vh, 620px);
+        .showreel-stage {
+            aspect-ratio: 636 / 332;
             overflow: hidden;
         }
 
-        .apparel-image-button img {
-            position: absolute;
-            inset: 0;
-            height: 100%;
-            max-height: none;
-            transform: translateY(100%);
-            visibility: hidden;
-            transition: transform 0.7s ease;
+        .showreel-credit {
+            margin: 6px 0 0;
+            color: rgba(165, 168, 173, 0.65);
+            font: 10px "DM Mono", monospace;
+            text-align: right;
         }
 
-        .apparel-image-button img.is-active {
-            transform: translateY(0);
-            visibility: visible;
-        }
-
-        .apparel-image-button img.is-leaving {
-            transform: translateY(-100%);
-            visibility: visible;
-        }
-
-        @media (min-device-width: 2400px) and (max-device-width: 2600px) and
-               (min-device-height: 1300px) and (max-resolution: 1.25dppx),
-               (min-device-width: 1600px) and (max-device-width: 2399px) and (min-device-height: 900px) and
-               (min-resolution: 1.25dppx) and (max-resolution: 1.75dppx),
-               (min-device-width: 1200px) and (max-device-width: 1599px) and (min-device-height: 700px) and
-               (min-resolution: 1.75dppx) and (max-resolution: 2.25dppx) {
-            .clothing-gallery.apparel-gallery {
-                width: min(1625px, 90vw);
-                /* Preserve both source ratios while aligning their rendered heights. */
-                grid-template-columns: 1.357fr 1.357fr 1fr;
-            }
-
-            .apparel-image-button {
-                height: auto;
-                aspect-ratio: 768 / 1029;
-            }
-
-            .clothing-gallery.apparel-gallery video {
-                max-height: min(82vh, 780px);
-            }
-        }
-
-        .igaming-gallery img {
+        .showreel-video {
             display: block;
             width: 100%;
-            height: min(28vh, 280px);
-            object-fit: contain;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
         }
+
+        .showreel-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 35px;
+            padding: 0 13px;
+            border-top: 1px solid #25272a;
+            background: #15171a;
+            color: #b6b8bc;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        .reel-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 2px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .reel-button:hover,
+        .reel-button:focus-visible {
+            color: #fff;
+        }
+
+        .reel-button svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        .reel-play .icon-pause,
+        .reel-play.is-playing .icon-play,
+        .reel-mute .icon-sound,
+        .reel-mute[aria-pressed="false"] .icon-muted {
+            display: none;
+        }
+
+        .reel-play.is-playing .icon-pause,
+        .reel-mute[aria-pressed="false"] .icon-sound {
+            display: inline;
+        }
+
+        .reel-progress {
+            flex: 1;
+            min-width: 0;
+            height: 3px;
+            margin: 0;
+            appearance: none;
+            background: linear-gradient(90deg, #c9cbce var(--progress, 0%), #3a3d42 var(--progress, 0%));
+            cursor: pointer;
+        }
+
+        .reel-progress::-webkit-slider-thumb {
+            width: 7px;
+            height: 7px;
+            appearance: none;
+            border-radius: 50%;
+            background: #e8e9eb;
+        }
+
+        .reel-progress::-moz-range-thumb {
+            width: 7px;
+            height: 7px;
+            border: 0;
+            border-radius: 50%;
+            background: #e8e9eb;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(936px, calc(100% - 40px));
+            height: 100%;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 11px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-name {
+            font-size: 14.6px;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        .brand-domain {
+            color: #74777c;
+            font: 8.5px "DM Mono", monospace;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #b6b8bc;
+            font-size: 10px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            transition: color 160ms ease;
+        }
+
+        .top-nav a:hover,
+        .top-nav a:focus-visible {
+            color: #fff;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 6px;
+            border: 1px solid #25282a;
+            border-radius: 5px;
+            background: #191c1e;
+            color: #d6d8da;
+            font-size: 7.6px;
+            white-space: nowrap;
+        }
+
+        .availability::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #8aad9b;
+            content: "";
+        }
+
+        .page {
+            width: min(936px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            margin: 3px 0 12px;
+            color: #a4a7ac;
+            font-size: 15.4px;
+            line-height: 1.5;
+        }
+
+        .intro-copy {
+            max-width: 390px;
+            margin: 0;
+            color: #a5a8ad;
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 21px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            min-height: 29px;
+            align-items: center;
+            gap: 5px;
+            padding: 0 11px;
+            border: 1px solid #34373b;
+            border-radius: 6px;
+            background: linear-gradient(#202327, #181a1d);
+            color: #eceef0;
+            font-size: 10px;
+            text-decoration: none;
+            transition: border-color 160ms ease, background 160ms ease;
+        }
+
+        .hero-button:hover,
+        .hero-button:focus-visible {
+            border-color: #5b6066;
+            background: #26292d;
+        }
+
+        .hero-button .arrow {
+            color: #aeb1b5;
+            font-size: 12px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 16px 0 0;
+            color: #92959a;
+            font-size: 8.6px;
+        }
+
+        .skills span + span::before {
+            padding-right: 5px;
+            color: #5b5e63;
+            content: "·";
+        }
+
+        .explore-link {
+            display: inline-block;
+            margin-top: 23px;
+            color: #b6b8bc;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .explore-link:hover,
+        .explore-link:focus-visible {
+            color: #fff;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin: 34px 0 15px;
+        }
+
+        .filter-button {
+            min-height: 21px;
+            padding: 3px 6px;
+            border: 1px solid #2b2e32;
+            border-radius: 999px;
+            background: transparent;
+            color: #c1c3c6;
+            font: inherit;
+            font-size: 8.6px;
+            cursor: pointer;
+            transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+        }
+
+        .filter-button:hover,
+        .filter-button:focus-visible {
+            border-color: #565a60;
+            color: #fff;
+        }
+
+        .filter-button[aria-pressed="true"] {
+            border-color: #35383c;
+            background: #25282c;
+            color: #fff;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            padding-bottom: 42px;
+        }
+
+        .site-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 18px 0 28px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .site-footer a {
+            color: #e0e2e4;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover,
+        .site-footer a:focus-visible {
+            text-decoration: underline;
+        }
+
+        .project-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #292c30;
+            border-radius: 7px;
+            background: #15171a;
+            transition: border-color 180ms ease, transform 180ms ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            border-color: #45494e;
+        }
+
+        .project-card[hidden] {
+            display: none;
+        }
+
+        .project-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.97 / 1;
+            overflow: hidden;
+            padding: 0;
+            border: 0;
+            background: #1b1e22;
+            cursor: zoom-in;
+        }
+
+        .project-image img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 300ms ease;
+        }
+
+        .project-image.portrait-preview::before {
+            position: absolute;
+            inset: -12px;
+            background-position: center;
+            background-size: cover;
+            content: "";
+            filter: blur(12px) brightness(0.42);
+            transform: scale(1.06);
+        }
+
+        .project-image.beauty-preview::before {
+            background-image: url("poster-minimalist-perfume.jpg");
+        }
+
+        .project-image.apparel-preview::before {
+            background-image: url("jacket_neon_01_v3.png");
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.025);
+        }
+
+        .project-image img.contain {
+            object-fit: contain;
+            padding: 12px;
+            background: radial-gradient(ellipse at center, #272a2e 0%, #17191c 75%);
+        }
+
+        .icon-grid-preview {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            padding: 9px;
+            background: radial-gradient(ellipse at center, #222b33 0%, #15191e 80%);
+        }
+
+        .icon-grid-preview img {
+            min-width: 0;
+            min-height: 0;
+            padding: 3px;
+            border: 1px solid #3c444c;
+            border-radius: 4px;
+            background: #1b222a;
+            object-fit: contain;
+            transform: none !important;
+        }
+
+        .card-copy {
+            padding: 6px 9px 7px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-heading h2 {
+            overflow: hidden;
+            margin: 0;
+            color: #f0f1f2;
+            font-size: 8.9px;
+            font-weight: 500;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-link {
+            flex: 0 0 auto;
+            color: #b6b8bc;
+            font-size: 8px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .card-link:hover,
+        .card-link:focus-visible {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 3px 0 0;
+            color: #8d9095;
+            font-size: 8px;
+            line-height: 1.4;
+        }
+
+        .card-meta span:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-meta span:last-child {
+            flex: 0 0 auto;
+        }
+
+        .technical-art {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #11171b;
+            background-image:
+                linear-gradient(rgba(103, 134, 148, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(103, 134, 148, 0.08) 1px, transparent 1px),
+                radial-gradient(ellipse at 68% 42%, #253b48 0, #17242c 35%, #101619 75%);
+            background-size: 22px 22px, 22px 22px, auto;
+        }
+
+        .node-canvas {
+            position: absolute;
+            inset: 14% 12%;
+            display: grid;
+            grid-template-columns: 1fr 0.2fr 1fr 0.2fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            align-items: center;
+            gap: 5px;
+            transform: perspective(500px) rotateY(-7deg) rotateX(3deg);
+        }
+
+        .node {
+            z-index: 1;
+            padding: 7px 5px;
+            border: 1px solid #496171;
+            border-radius: 4px;
+            background: linear-gradient(145deg, #263a46, #18262e);
+            box-shadow: 0 5px 15px #080c0f80;
+        }
+
+        .node:nth-child(2),
+        .node:nth-child(4),
+        .node:nth-child(6) {
+            border-color: #786e52;
+            background: linear-gradient(145deg, #554a32, #29271f);
+        }
+
+        .node:nth-child(3),
+        .node:nth-child(7) {
+            border-color: #526e61;
+            background: linear-gradient(145deg, #2c493b, #192a24);
+        }
+
+        .node strong,
+        .node span {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .node strong {
+            color: #e0e5e8;
+            font: 7px "DM Mono", monospace;
+        }
+
+        .node span {
+            margin-top: 3px;
+            color: #a8b5bd;
+            font: 5px "DM Mono", monospace;
+        }
+
+        .node-1 { grid-area: 1 / 1; }
+        .node-2 { grid-area: 1 / 3; }
+        .node-3 { grid-area: 1 / 5; }
+        .node-4 { grid-area: 2 / 2; }
+        .node-5 { grid-area: 2 / 4; }
+        .node-6 { grid-area: 3 / 1; }
+        .node-7 { grid-area: 3 / 3; }
+        .node-8 { grid-area: 3 / 5; }
+
+        .node-line {
+            height: 1px;
+            background: #829ba8;
+            box-shadow: 0 0 4px #7399aa;
+        }
+
+        .node-line:nth-child(1) { grid-area: 1 / 2; transform: rotate(12deg); }
+        .node-line:nth-child(3) { grid-area: 1 / 4; transform: rotate(-12deg); }
+        .node-line:nth-child(5) { grid-area: 2 / 1; transform: rotate(-22deg); }
+        .node-line:nth-child(7) { grid-area: 2 / 3; transform: rotate(15deg); }
+        .node-line:nth-child(9) { grid-area: 2 / 5; transform: rotate(22deg); }
+        .node-line:nth-child(11) { grid-area: 3 / 2; transform: rotate(-15deg); }
+        .node-line:nth-child(13) { grid-area: 3 / 4; transform: rotate(12deg); }
 
         .image-dialog {
             width: fit-content;
-            max-width: 90vw;
-            max-height: 90vh;
+            max-width: min(92vw, 1200px);
+            max-height: 92vh;
             margin: auto;
-            padding: 0;
-            border: 0;
-            background: transparent;
-        }
-
-        .image-dialog [hidden] {
-            display: none;
+            padding: calc(38px * var(--ui-scale, 1)) 12px 12px;
+            border: 1px solid #3a3d42;
+            border-radius: 9px;
+            background: #15171a;
+            color: #f0f1f2;
         }
 
         .image-dialog::backdrop {
@@ -392,685 +636,641 @@
         .image-dialog img,
         .image-dialog video {
             display: block;
-            max-width: 100%;
-            max-height: 90vh;
+            max-width: min(88vw, 1100px);
+            max-height: 82vh;
             margin: auto;
             object-fit: contain;
         }
 
-        .image-dialog-close {
+        .image-dialog .technical-art {
+            zoom: var(--ui-scale, 1);
+            width: min(calc(80vw / var(--ui-scale, 1)), 900px);
+            aspect-ratio: 1.62 / 1;
+            border: 1px solid #39474e;
+            border-radius: 5px;
+        }
+
+        .image-dialog [hidden] {
+            display: none;
+        }
+
+        .dialog-close {
+            zoom: var(--ui-scale, 1);
             position: absolute;
             top: 8px;
-            right: 8px;
-            padding: 8px 12px;
-            border: 0;
+            right: 9px;
+            padding: 5px 9px;
+            border: 1px solid #393c41;
+            border-radius: 5px;
+            background: #202327;
             color: #fff;
-            background: #174edb;
             font: inherit;
+            font-size: 11px;
             cursor: pointer;
         }
 
-        .project-title {
-            color: #f8f9fa;
-            font-size: 2em;
-            line-height: 1.2;
-            margin: 0 auto 16px;
+        .beauty-dialog {
+            width: min(94vw, 1000px);
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: auto;
+            padding: 38px 18px 18px;
+            border: 1px solid #3a3d42;
+            border-radius: 9px;
+            background: #15171a;
+            color: #f0f1f2;
         }
 
-        .project-caption {
-            color: #bdc3c7;
-            font-size: 1em;
-            line-height: 1.2;
-            margin: 0 auto 16px;
-            padding: 0 12px;
+        .beauty-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.85);
         }
 
-        .project-attribution {
-            margin: 4px auto 18px;
+        .beauty-dialog h2 {
+            margin: 0;
+            font-size: 20px;
         }
 
-        h1 {
-            font-size: 4em;
-            line-height: 1.2;
-            color: #f8f9fa;
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin-bottom: 30px;
+        .beauty-dialog > p {
+            margin: 5px 0 16px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
-        .tagline {
-            font-size: 1.2em;
-            line-height: 1.2;
-            color: #bdc3c7;
-            margin-top: -20px;
-            margin-bottom: 30px;
+        .beauty-video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
         }
 
-        .buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 30px;
+        .beauty-video-grid figure {
+            min-width: 0;
+            margin: 0;
         }
 
-        .btn {
-            padding: 12px 30px;
-            font-size: 1.1em;
-            line-height: 1.2;
-            text-decoration: none;
-            color: #fff;
-            background: #174edb;
-            border-radius: 0;
-            transition: all 0.3s ease;
-            font-weight: 400;
-            box-shadow: none;
+        .beauty-video-grid video {
+            display: block;
+            width: 100%;
+            max-height: 62vh;
+            border: 1px solid #292c30;
+            border-radius: 5px;
+            background: #0c0e10;
+            object-fit: contain;
         }
 
-        .btn:hover {
-            background: #174edb;
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        .beauty-video-grid figcaption {
+            margin-top: 6px;
+            color: #d6d8da;
+            font-size: 11px;
         }
 
-        @media (max-height: 1000px) and (min-width: 701px) {
-            h1 {
-                margin-bottom: 18px;
-            }
-
-            .tagline {
-                margin-bottom: 18px;
-            }
-
-            .buttons {
-                margin-top: 15px;
+        @media (max-width: 900px) {
+            .showreel {
+                grid-template-columns: minmax(0, 560px);
+                justify-content: center;
+                gap: 28px;
+                min-height: 0;
+                padding: 32px 20px;
             }
         }
 
-        @media (max-height: 1440px) and (min-width: 701px) {
-            .toys-collectibles-gallery img {
-                height: min(34vh, 480px);
-            }
-        }
-
-        @media (max-width: 700px) {
-            h1 {
-                font-size: clamp(2.5rem, 13.5vw, 4em);
+        @media (max-width: 760px) {
+            .reel-text {
+                display: none;
             }
 
-            .clothing-gallery {
-                gap: 8px;
+            .beauty-video-grid {
+                grid-template-columns: 1fr;
             }
 
-            .apparel-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .apparel-image-button {
-                height: min(34vh, 260px);
-            }
-
-            .apparel-gallery .apparel-video {
-                grid-column: 1 / -1;
-                max-height: min(30vh, 230px);
-            }
-
-            .commercial-beauty-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .commercial-beauty-gallery .clothing-image-button:last-child:nth-child(odd) {
-                grid-column: 1 / -1;
-            }
-
-            .commercial-beauty-gallery img,
-            .commercial-beauty-gallery video {
-                height: min(34vh, 300px);
-            }
-
-            .toys-collectibles-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .toys-collectibles-gallery img {
-                height: min(10vh, 85px);
-            }
-
-            .toys-collectibles-gallery .clothing-image-button:last-child:nth-child(odd) {
-                grid-column: 1 / -1;
-                width: 50%;
-                justify-self: center;
-            }
-
-            .toy-design-gallery {
-                grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
-                gap: 8px;
-                width: 95vw;
-                height: min(30vh, 220px);
-            }
-
-            .toy-design-supporting-gallery {
-                gap: 8px;
-                aspect-ratio: 0.87 / 1;
-            }
-
-            .igaming-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .igaming-gallery img {
-                height: min(15vh, 128px);
-            }
-
-            .buttons {
-                gap: 8px;
-            }
-
-            .btn {
-                padding: 12px 8px;
-                font-size: clamp(0.8rem, 4vw, 1.1em);
-            }
-        }
-
-        @media (min-width: 701px) and (max-resolution: 1.99dppx) {
-            .toy-carousel {
-                /* Preserve the 1440p layout, then grow for wider displays. */
-                width: min(calc(100vw - 32px), max(1920px, calc(125vw - 1280px)));
-            }
-        }
-
-        @media (min-width: 1800px) and (max-resolution: 1.99dppx) {
-            .toy-carousel-slide {
-                padding: 0 64px;
-            }
-
-            .toy-carousel-arrow {
-                width: 60px;
-                height: 60px;
-                font-size: 3.5em;
-            }
-
-            .toys-collectibles-gallery {
-                width: min(1488px, 95vw);
-            }
-        }
-
-        @media (min-width: 3200px) and (min-height: 1200px),
-               (min-resolution: 2dppx) and (min-width: 1800px) and (min-height: 1000px) {
-            .container {
-                width: min(100%, 4200px);
-            }
-
-            h1 {
-                font-size: clamp(5rem, 5.2vh, 7rem);
-            }
-
-            .tagline {
-                font-size: clamp(1.5rem, 2vh, 2.25rem);
-            }
-
-            .project-title {
-                font-size: clamp(2.5rem, 3.2vh, 4.5rem);
-            }
-
-            .project-caption {
-                font-size: clamp(1.25rem, 1.35vh, 1.8rem);
-            }
-
-            .btn {
-                padding: 16px 36px;
-                font-size: clamp(1.2rem, 1.35vh, 1.6rem);
-            }
-
-            .image-dialog-close {
-                font-size: clamp(1.1rem, 1.2vh, 1.4rem);
-            }
-
-            .image-dialog img,
-            .image-dialog video {
+            .beauty-video-grid video {
                 width: auto;
-                height: min(90vh, 1800px);
-                max-width: 90vw;
-            }
-
-            .project-video {
-                width: min(3000px, 90vw, 140vh);
-            }
-
-            .clothing-gallery,
-            .igaming-gallery {
-                width: min(3200px, 90vw);
-            }
-
-            .clothing-gallery.apparel-gallery {
-                width: min(3200px, 90vw);
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-
-            .clothing-gallery img,
-            .clothing-gallery video {
-                max-height: min(68vh, 1300px);
-            }
-
-            .clothing-gallery.apparel-gallery video {
-                max-height: min(68vh, 1300px);
-            }
-
-            .apparel-image-button {
-                height: min(68vh, 1300px);
-            }
-
-            .commercial-beauty-gallery {
-                width: min(2700px, 90vw);
-            }
-
-            .toy-design-gallery {
-                width: min(2800px, calc(180vh + 16px), 90vw);
-                height: min(68vh, 1200px);
-            }
-
-            .toys-collectibles-gallery {
-                width: min(2080px, calc(95.2vh + 64px), 90vw);
-            }
-
-            .toys-collectibles-gallery img {
-                height: min(34vh, 720px);
-            }
-
-            .commercial-beauty-gallery img,
-            .commercial-beauty-gallery video {
-                max-height: min(72vh, 1350px);
-            }
-
-            .igaming-gallery img {
-                height: min(31vh, 480px);
+                max-width: 100%;
+                max-height: 50vh;
+                margin: 0 auto;
             }
         }
 
-        @media (max-height: 1080px) and (min-width: 701px) {
-            .toys-collectibles-gallery {
-                width: min(1100px, 95vw);
+        @media (max-width: 760px) {
+            .top-nav {
+                gap: 12px;
+            }
+
+            .availability {
+                display: none;
+            }
+
+            .filters {
+                margin-top: 30px;
+            }
+
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .site-header {
+                height: 52px;
+            }
+
+            .header-inner,
+            .page {
+                width: min(100% - 28px, 440px);
+            }
+
+            .brand {
+                gap: 0;
+            }
+
+            .brand-domain,
+            .top-nav a:first-child,
+            .top-nav a:nth-child(2) {
+                display: none;
+            }
+
+            .top-nav {
+                gap: 15px;
+                font-size: 11px;
+            }
+
+            .showreel {
+                padding: 28px max(14px, 50% - 220px);
+            }
+
+            h1 {
+                font-size: clamp(36px, 10vw, 44px);
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .intro-copy {
+                max-width: 390px;
+                font-size: 11px;
+            }
+
+            .filters {
+                justify-content: flex-start;
+                gap: 6px;
+                margin: 27px 0 13px;
+            }
+
+            .filter-button {
+                font-size: 9px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .project-image {
+                aspect-ratio: 1.7 / 1;
+            }
+
+            .card-copy {
+                padding: 9px 10px 10px;
+            }
+
+            .card-heading h2 {
+                font-size: 11px;
+            }
+
+            .card-link,
+            .card-meta {
+                font-size: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <main class="container">
-        <section id="intro-section" class="page-section intro-section">
-            <div class="intro-media">
-                <video class="intro-video" autoplay muted loop playsinline preload="auto" poster="poster-intro.jpg?v=20261227" aria-hidden="true">
-                    <source src="background.mp4" type="video/mp4">
-                </video>
-                <p class="intro-credit">Prompted with Krea and LTX 2.5</p>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="David Curtis home">
+                <span class="brand-name">DAVID CURTIS</span>
+                <span class="brand-domain">[ curtis3d.com ]</span>
+            </a>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="https://www.artstation.com/davidcurtis/" target="_blank" rel="noreferrer">3D Portfolio</a>
+                <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="David_Curtis_Resume.pdf">Resume</a>
+                <a href="#contact">Contact</a>
+                <span class="availability">Available for Projects</span>
+            </nav>
+        </div>
+    </header>
+
+    <section id="top" class="showreel" aria-labelledby="page-title">
+        <div class="hero">
+            <h1 id="page-title">David Curtis</h1>
+            <p class="subtitle">3D Hard Surface Artist &amp; Technical Toolmaker</p>
+            <p class="intro-copy">I create mechanical hard-surface assets, procedural production tools, and 3D product visualizations. Specialized in bridging technical CAD precision with AI tools and workflows.</p>
+            <div class="hero-actions">
+                <a class="hero-button" href="https://www.artstation.com/davidcurtis/" target="_blank" rel="noreferrer">3D Portfolio</a>
+                <a class="hero-button" href="https://github.com/ovhensik" target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="hero-button" href="David_Curtis_Resume.pdf">Resume (PDF) <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
-            <div class="intro">
-                <h1>David Curtis</h1>
-                <p class="tagline">3D Hard Surface Artist. I create technical tools.</p>
-                <div class="buttons">
-                    <a href="https://www.artstation.com/davidcurtis/" target="_blank" class="btn">3D Portfolio</a>
-                    <a href="https://github.com/ovhensik" target="_blank" class="btn">Github</a>
-                    <a href="David_Curtis_Resume.pdf" class="btn">Resume</a>
-                </div>
-            </div>
-        </section>
-        <section id="commercial-beauty-section" class="page-section commercial-beauty-section" aria-labelledby="commercial-beauty-title">
-            <h2 id="commercial-beauty-title" class="project-title">Commercial Beauty</h2>
-            <p class="project-caption commercial-beauty-caption">AI-assisted beauty and fragrance product concepts</p>
-            <div class="commercial-beauty-gallery">
-                <video data-autoplay muted loop playsinline preload="none" poster="poster-perfume-beauty.jpg" aria-label="Perfume commercial video">
-                    <source src="perfume-beauty-video.mp4" type="video/mp4">
-                </video>
-                <video data-autoplay muted loop playsinline preload="none" poster="poster-pearlescent-perfume.jpg" aria-label="Pearlescent perfume bottle video">
-                    <source src="pearlescent-perfume-video.mp4" type="video/mp4">
-                </video>
-                <video data-autoplay muted loop playsinline preload="none" poster="poster-minimalist-perfume.jpg" aria-label="Minimalist perfume bottle video">
-                    <source src="minimalist-perfume-video.mp4" type="video/mp4">
-                </video>
-            </div>
-        </section>
-        <section id="product-section" class="page-section product-section" aria-labelledby="product-title">
-            <h2 id="product-title" class="project-title">Product Visualization</h2>
-            <p class="project-caption">High-energy automotive commercial crafted completely by sequencing and editing AI-assisted vehicle shots into a cohesive narrative</p>
-            <video class="project-video" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-ferrari.jpg">
-                <source src="ferrari-video.mp4" type="video/mp4">
-            </video>
-        </section>
-        <section id="jacket-section" class="page-section clothing-section" aria-labelledby="clothing-title">
-            <h2 id="clothing-title" class="project-title">Fashion &amp; Apparel</h2>
-            <p class="project-caption clothing-caption">AI-assisted apparel design and 360-degree motion showcases highlighting original garment construction, custom detailing, and fit.</p>
-            <div class="clothing-gallery apparel-gallery">
-                <button class="clothing-image-button apparel-image-button" type="button">
-                    <img class="is-active" src="jacket_neon_02_v3.png" alt="Black jacket with neon-green piping shown at an angle">
-                    <img src="jacket_red_01.png" alt="Close-up of the white jacket with glossy red panels and a grid-pattern collar" aria-hidden="true">
-                    <img src="jacket_01_colored.png" alt="Close-up of the blue jacket's collar and patterned fabric" aria-hidden="true">
+            <p class="skills" aria-label="Tools and skills">
+                <span>Blender</span><span>Maya</span><span>Python</span><span>CAD</span><span>Sub-D</span><span>Unreal Engine</span><span>Unity</span><span>ComfyUI</span>
+            </p>
+            <a class="explore-link" href="#projects">Explore Projects <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="showreel-media">
+        <div class="showreel-player">
+        <div class="showreel-stage">
+        <video class="showreel-video" autoplay muted loop playsinline preload="metadata" poster="poster-intro.jpg" aria-label="David Curtis 3D showreel">
+            <source src="background.mp4" type="video/mp4">
+        </video>
+        </div>
+        <div class="showreel-bar">
+            <button class="reel-button reel-play" type="button" aria-label="Play showreel">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path class="icon-play" d="M2 1l9 5-9 5z"/><path class="icon-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>
+            </button>
+            <span class="reel-label">REEL <span class="reel-duration"></span></span>
+            <input class="reel-progress" type="range" min="0" max="1000" value="0" aria-label="Seek showreel">
+            <button class="reel-button reel-mute" type="button" aria-label="Mute showreel" aria-pressed="true">
+                <span class="reel-text">Mute</span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 4h2.5L6 1v10L2.5 8H0z"/><path class="icon-muted" d="M7.3 4.2l.8-.8L9.5 4.8l1.4-1.4.8.8L10.3 6l1.4 1.8-.8.8-1.4-1.4-1.4 1.4-.8-.8L8.7 6z"/><path class="icon-sound" d="M7.5 3.5a3.5 3.5 0 010 5l-.8-.8a2.4 2.4 0 000-3.4zM9.2 1.8a6 6 0 010 8.4l-.8-.8a4.9 4.9 0 000-6.8z"/></svg>
+            </button>
+            <button class="reel-button reel-fullscreen" type="button" aria-label="View showreel fullscreen">
+                <span class="reel-text">Fullscreen</span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0h4v1.5H1.5V4H0zM8 0h4v4h-1.5V1.5H8zM0 8h1.5v2.5H4V12H0zM10.500 8H12v4H8v-1.500h2.5z"/></svg>
+            </button>
+        </div>
+        </div>
+        <p class="showreel-credit">Prompted with Krea and LTX 2.5</p>
+        </div>
+    </section>
+
+    <main class="page">
+        <nav id="projects" class="filters" aria-label="Filter portfolio projects">
+            <button class="filter-button" type="button" aria-pressed="true" data-filter="all">All</button>
+            <button class="filter-button" type="button" aria-pressed="false" data-filter="beauty">Commercial Beauty</button>
+            <button class="filter-button" type="button" aria-pressed="false" data-filter="product">Product Visualization</button>
+            <button class="filter-button" type="button" aria-pressed="false" data-filter="fashion">Fashion &amp; Apparel</button>
+            <button class="filter-button" type="button" aria-pressed="false" data-filter="toy">Toy Design Concepts</button>
+            <button class="filter-button" type="button" aria-pressed="false" data-filter="gaming">Gaming &amp; UI</button>
+            <button class="filter-button" type="button" aria-pressed="false" data-filter="tools">Technical Tools</button>
+        </nav>
+
+        <section id="portfolio" class="project-grid" aria-label="Selected portfolio projects">
+            <article class="project-card" data-category="beauty">
+                <button class="project-image portrait-preview beauty-preview" type="button" data-media="poster-minimalist-perfume.jpg" data-alt="Studio-lit minimalist perfume bottle on a stone pedestal" aria-label="Enlarge Commercial Beauty and Fragrance Concept">
+                    <img class="contain" src="poster-minimalist-perfume.jpg" alt="Studio-lit perfume bottle on a stone pedestal" fetchpriority="high">
                 </button>
-                <button class="clothing-image-button apparel-image-button" type="button">
-                    <img class="is-active" src="jacket_neon_01_v3.png" alt="Black jacket with neon-green piping displayed on a hanger">
-                    <img src="jacket_red_02.png" alt="Red and white jacket displayed on a hanger" aria-hidden="true">
-                    <img src="jacket_02_colored.png" alt="Blue and navy jacket displayed on a hanger" aria-hidden="true">
-                </button>
-                <video class="apparel-video" width="704" height="1280" muted controls playsinline preload="none" poster="poster-jacket-neon.jpg" aria-label="Black and neon-green jacket video">
-                    <source src="jacket_neon_video.mp4" type="video/mp4">
-                </video>
-            </div>
-        </section>
-        <section id="toy-design-section" class="page-section toy-design-section" aria-labelledby="toy-design-title">
-            <h2 id="toy-design-title" class="project-title">Toy Design Concepts</h2>
-            <p class="project-caption">AI-assisted toy and collectible visualization showcasing custom packaging concepts with existing IP</p>
-            <div class="toy-carousel" role="region" aria-label="Toy design galleries">
-                <div class="toy-carousel-slides">
-                    <div class="toy-carousel-slide" role="group" aria-label="1 of 2: Warthog design">
-                        <div class="toy-design-gallery">
-                            <video class="toy-design-promo" width="1280" height="704" data-autoplay muted loop playsinline controls preload="none" poster="poster-warthog.jpg" aria-label="Warthog promotional video">
-                                <source src="warthog_promo.mp4" type="video/mp4">
-                            </video>
-                            <div class="toy-design-supporting-gallery">
-                                <button class="clothing-image-button" type="button">
-                                    <img src="warthog_instructional_booklet.png" alt="M12 Warthog LRV final assembly instructional booklet">
-                                </button>
-                                <button class="clothing-image-button" type="button">
-                                    <img src="warthog_box.png" alt="UNSC Warthog building set packaging box">
-                                </button>
-                            </div>
-                        </div>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>Commercial Beauty &amp; Fragrance Concept</h2>
                     </div>
-                    <div class="toy-carousel-slide" role="group" aria-label="2 of 2: Toys and collectibles">
-                        <div class="toys-collectibles-gallery">
-                            <button class="clothing-image-button" type="button">
-                                <img src="akali_upscale.webp" data-full-src="akali_upscale.png" alt="Akali collectible figure in League of Legends collector packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="bowser_upscale.webp" data-full-src="bowser_upscale.png" alt="Bowser collectible figure in Super Mario Bros. Movie collector packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="doctordoom_upscale.webp" data-full-src="doctordoom_upscale.png" alt="Doctor Doom collectible figure in Avengers: Doomsday collector packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="hulk_upscale.webp" data-full-src="hulk_upscale.png" alt="Hulk collectible figure in Marvel collector packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="venom_upscale.webp" data-full-src="venom_upscale.png" alt="Venom collectible figure in Marvel collector packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="hatsune_01_upscale.webp" data-full-src="hatsune_01_upscale.png" alt="Hatsune Miku collectible figure in Fortnite Series packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="nightmare_01_upscale.webp" data-full-src="nightmare_01_upscale.png" alt="Jack Skellington collectible figure in The Nightmare Before Christmas packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="nightmare_02_upscale.webp" data-full-src="nightmare_02_upscale.png" alt="Oogie Boogie collectible figure in The Nightmare Before Christmas packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="pikachu_upscale.webp" data-full-src="pikachu_upscale.png" alt="Pikachu collectible figures in Pokémon collector packaging">
-                            </button>
-                            <button class="clothing-image-button" type="button">
-                                <img src="yorha_upscale.webp" data-full-src="yorha_upscale.png" alt="2B collectible figure from NieR:Automata in collector packaging">
-                            </button>
-                        </div>
+                    <p class="card-meta"><span>Commercial Beauty · Hard Surface Render</span><a class="card-link" href="perfume-beauty-video.mp4" data-beauty-case-study>View Case Study →</a></p>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="product">
+                <button class="project-image" type="button" data-media="poster-ferrari.jpg" data-video="ferrari-video.mp4" data-alt="High-energy automotive product visualization" aria-label="Play High-Energy Product Visualization">
+                    <img src="poster-ferrari.jpg" alt="White performance car in a cinematic automotive scene" fetchpriority="high">
+                </button>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>High-Energy Product Visualization — Automotive Study</h2>
                     </div>
+                    <p class="card-meta"><span>Product Visualization · Automotive · Sub-D</span><a class="card-link" href="ferrari-video.mp4" target="_blank" rel="noreferrer">View Video →</a></p>
                 </div>
-                <div class="toy-carousel-controls" aria-label="Toy gallery navigation">
-                    <button class="toy-carousel-arrow" type="button" aria-label="Previous gallery" disabled>&#8249;</button>
-                    <button class="toy-carousel-arrow" type="button" aria-label="Next gallery">&#8250;</button>
+            </article>
+
+            <article class="project-card" data-category="fashion">
+                <button class="project-image portrait-preview apparel-preview" type="button" data-media="jacket_neon_01_v3.png" data-alt="Black technical jacket with neon-green piping" aria-label="Enlarge Technical Apparel jacket project">
+                    <img class="contain" src="jacket_neon_01_v3.png" alt="Black technical jacket with neon-green piping, displayed on a hanger" loading="lazy">
+                </button>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>Technical Apparel — Black Jacket with Neon-Green Piping</h2>
+                    </div>
+                    <p class="card-meta"><span>Fashion &amp; Apparel · 3D Garment Construction</span><a class="card-link" href="jacket_neon_video.mp4" target="_blank" rel="noreferrer">View Project →</a></p>
                 </div>
-            </div>
+            </article>
+
+            <article class="project-card" data-category="toy">
+                <button class="project-image" type="button" data-media="warthog_promo.png" data-video="warthog_promo.mp4" data-alt="M12 Warthog building set promotional render" aria-label="Play Toy Design Concepts promotional video">
+                    <img src="warthog_promo.png" alt="Promotional render of a Warthog building set" loading="lazy">
+                </button>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>Toy Design Concepts — Warthog Assembly &amp; Collector Packaging</h2>
+                    </div>
+                    <p class="card-meta"><span>Toy Design · Packaging &amp; Instruction Booklet</span><a class="card-link" href="warthog_promo.mp4" target="_blank" rel="noreferrer">View Project →</a></p>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="gaming">
+                <button class="project-image" type="button" data-media="High_Value_Amulet.png" data-alt="High-value amulet icon with a jeweled heart and bat wings" aria-label="Enlarge Gaming and UI iconography project">
+                    <span class="icon-grid-preview" aria-hidden="true">
+                        <img src="High_Value_Amulet.png" alt="" loading="lazy">
+                        <img src="Low_Value_Coffin.png" alt="" loading="lazy">
+                        <img src="Low_Value_Lips.png" alt="" loading="lazy">
+                        <img src="Low_Value_Winged_Black_Heart.png" alt="" loading="lazy">
+                        <img src="Mid_Value_Dagger.png" alt="" loading="lazy">
+                        <img src="Mid_Value_Ring.png" alt="" loading="lazy">
+                        <img src="Royals.png" alt="" loading="lazy">
+                        <img src="High_Value_Amulet.png" alt="" loading="lazy">
+                    </span>
+                </button>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>Gaming &amp; UI — Iconography &amp; Asset Design</h2>
+                    </div>
+                    <p class="card-meta"><span>Gaming &amp; UI · Iconography &amp; Symbol Sets</span><a class="card-link" href="#portfolio" data-filter-link="gaming">View Collection →</a></p>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="tools">
+                <button class="project-image" type="button" data-media="tools" data-alt="Procedural hard surface tool node graph" aria-label="Enlarge Procedural Hard Surface Tool">
+                    <span class="technical-art" aria-hidden="true">
+                        <span class="node-canvas">
+                            <span class="node-line"></span><span class="node node-1"><strong>INPUT</strong><span>geometry</span></span>
+                            <span class="node-line"></span><span class="node node-2"><strong>PROFILE</strong><span>curve data</span></span>
+                            <span class="node-line"></span><span class="node node-3"><strong>SWEEP</strong><span>surface</span></span>
+                            <span class="node-line"></span><span class="node node-4"><strong>BEVEL</strong><span>edge width</span></span>
+                            <span class="node-line"></span><span class="node node-5"><strong>BOOLEAN</strong><span>cut details</span></span>
+                            <span class="node-line"></span><span class="node node-6"><strong>UV</strong><span>mapping</span></span>
+                            <span class="node-line"></span><span class="node node-7"><strong>EXPORT</strong><span>mesh</span></span>
+                            <span class="node node-8"><strong>OUTPUT</strong><span>asset</span></span>
+                        </span>
+                    </span>
+                </button>
+                <div class="card-copy">
+                    <div class="card-heading">
+                        <h2>Procedural Hard Surface Tool — Python &amp; Houdini</h2>
+                    </div>
+                    <p class="card-meta"><span>Technical Tools · Python / Houdini Pipeline</span><a class="card-link" href="https://github.com/ovhensik" target="_blank" rel="noreferrer">View Code Breakdown →</a></p>
+                </div>
+            </article>
         </section>
-        <section id="igaming-section" class="page-section igaming-section" aria-labelledby="icons-title">
-            <h2 id="icons-title" class="project-title">Gaming &amp; UI</h2>
-            <p class="project-caption">AI-assisted digital illustrations, symbols, and iconography designed for interactive iGaming interfaces</p>
-            <div class="igaming-gallery">
-                <button class="clothing-image-button" type="button">
-                    <img src="High_Value_Amulet.png" alt="High-value amulet icon with a jeweled red heart and bat wings">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Low_Value_Coffin.png" alt="Low-value coffin icon with a silver cross">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Low_Value_Lips.png" alt="Low-value red vampire lips icon">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Low_Value_Winged_Black_Heart.png" alt="Low-value black heart with metallic bat wings">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Mid_Value_Dagger.png" alt="Mid-value jeweled dagger icon">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Mid_Value_Ring.png" alt="Mid-value silver ring with a red gemstone">
-                </button>
-                <button class="clothing-image-button" type="button">
-                    <img src="Royals.png" alt="Stylized royal playing-card letters A, K, Q, and J">
-                </button>
-            </div>
-        </section>
+        <footer id="contact" class="site-footer">
+            <span>Interested in working together?</span>
+            <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">Get in touch on GitHub ↗</a>
+        </footer>
     </main>
-    <nav class="page-indicators" aria-label="Page navigation">
-        <a class="page-indicator" href="#intro-section" aria-label="Introduction" aria-current="page"></a>
-        <a class="page-indicator" href="#commercial-beauty-section" aria-label="Commercial Beauty"></a>
-        <a class="page-indicator" href="#product-section" aria-label="Product Visualization"></a>
-        <a class="page-indicator" href="#jacket-section" aria-label="Fashion &amp; Apparel"></a>
-        <a class="page-indicator" href="#toy-design-section" aria-label="Toy Design Concepts"></a>
-        <a class="page-indicator" href="#igaming-section" aria-label="Gaming &amp; UI"></a>
-    </nav>
-    <dialog class="image-dialog" aria-label="Enlarged project media">
-        <button class="image-dialog-close" type="button">Close</button>
-        <img alt="">
-        <video controls muted loop playsinline preload="metadata" aria-label="Enlarged perfume commercial video" hidden></video>
+
+    <dialog class="beauty-dialog" aria-labelledby="beauty-case-study-title">
+        <button class="dialog-close" type="button" aria-label="Close beauty case study">Close</button>
+        <h2 id="beauty-case-study-title">Commercial Beauty &amp; Fragrance</h2>
+        <p>Three product visualization studies.</p>
+        <div class="beauty-video-grid">
+            <figure>
+                <video controls muted loop playsinline preload="none" width="704" height="1280" data-src="perfume-beauty-video.mp4" poster="poster-perfume-beauty.jpg" aria-label="Perfume beauty product video"></video>
+                <figcaption>Perfume Beauty</figcaption>
+            </figure>
+            <figure>
+                <video controls muted loop playsinline preload="none" width="704" height="1280" data-src="pearlescent-perfume-video.mp4" poster="poster-pearlescent-perfume.jpg" aria-label="Pearlescent perfume video"></video>
+                <figcaption>Pearlescent Perfume</figcaption>
+            </figure>
+            <figure>
+                <video controls muted loop playsinline preload="none" width="704" height="1280" data-src="minimalist-perfume-video.mp4" poster="poster-minimalist-perfume.jpg" aria-label="Minimalist perfume video"></video>
+                <figcaption>Minimalist Perfume</figcaption>
+            </figure>
+        </div>
     </dialog>
+
+    <dialog class="image-dialog" aria-label="Project media preview">
+        <button class="dialog-close" type="button" aria-label="Close preview">Close</button>
+        <img alt="">
+        <video controls muted loop playsinline preload="metadata" hidden></video>
+        <span class="technical-art" aria-label="Procedural tool node graph" hidden>
+            <span class="node-canvas">
+                <span class="node-line"></span><span class="node node-1"><strong>INPUT</strong><span>geometry</span></span>
+                <span class="node-line"></span><span class="node node-2"><strong>PROFILE</strong><span>curve data</span></span>
+                <span class="node-line"></span><span class="node node-3"><strong>SWEEP</strong><span>surface</span></span>
+                <span class="node-line"></span><span class="node node-4"><strong>BEVEL</strong><span>edge width</span></span>
+                <span class="node-line"></span><span class="node node-5"><strong>BOOLEAN</strong><span>cut details</span></span>
+                <span class="node-line"></span><span class="node node-6"><strong>UV</strong><span>mapping</span></span>
+                <span class="node-line"></span><span class="node node-7"><strong>EXPORT</strong><span>mesh</span></span>
+                <span class="node node-8"><strong>OUTPUT</strong><span>asset</span></span>
+            </span>
+        </span>
+    </dialog>
+
     <script>
-        const toySlides = document.querySelector('.toy-carousel-slides');
-        const toySlideCount = toySlides.querySelectorAll('.toy-carousel-slide').length;
-        const toyArrows = document.querySelectorAll('.toy-carousel-arrow');
-        const updateToyControls = () => {
-            const activeSlide = Math.min(toySlideCount - 1, Math.max(0, Math.round(toySlides.scrollLeft / toySlides.clientWidth)));
-            toyArrows[0].disabled = activeSlide === 0;
-            toyArrows[1].disabled = activeSlide === toySlideCount - 1;
+        // The design is drawn for 1344x756; fit both dimensions so the same amount is visible on any monitor.
+        const applyViewportScale = () => {
+            const fit = Math.min(window.innerWidth / 1344, window.innerHeight / 756);
+            const scale = Math.min(3, Math.max(1, fit));
+            document.documentElement.style.setProperty('--ui-scale', scale.toFixed(3));
         };
-        const showToySlide = (index) => {
-            toySlides.scrollTo({ left: index * toySlides.clientWidth });
-        };
-        toyArrows.forEach((arrow, index) => {
-            arrow.addEventListener('click', () => showToySlide(index === 0 ? 0 : toySlideCount - 1));
-        });
-        toySlides.addEventListener('scroll', updateToyControls, { passive: true });
+        applyViewportScale();
+        window.addEventListener('resize', applyViewportScale, { passive: true });
 
-        const toyGalleryPredecodeObserver = new IntersectionObserver((entries, observer) => {
-            if (!entries[0].isIntersecting) {
-                return;
+        const reelVideo = document.querySelector('.showreel-video');
+        const reelPlay = document.querySelector('.reel-play');
+        const reelProgress = document.querySelector('.reel-progress');
+        const reelMute = document.querySelector('.reel-mute');
+
+        const toggleReel = () => {
+            if (reelVideo.paused) {
+                reelVideo.play().catch((error) => console.error('Unable to play the showreel.', error));
+            } else {
+                reelVideo.pause();
             }
+        };
+        const showReelState = () => {
+            reelPlay.classList.toggle('is-playing', !reelVideo.paused);
+            reelPlay.setAttribute('aria-label', reelVideo.paused ? 'Play showreel' : 'Pause showreel');
+        };
+        const showReelDuration = () => {
+            const seconds = Math.round(reelVideo.duration);
+            const clock = [Math.floor(seconds / 60), seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
+            document.querySelector('.reel-duration').textContent = `· ${clock}`;
+        };
 
-            document.querySelectorAll('.toys-collectibles-gallery img').forEach((image) => {
-                image.decode().catch((error) => {
-                    console.error(`Unable to prepare ${image.alt}.`, error);
+        reelPlay.addEventListener('click', toggleReel);
+        reelVideo.addEventListener('click', () => {
+            // Native controls are only on in fullscreen, where they handle clicks themselves.
+            if (!reelVideo.controls) {
+                toggleReel();
+            }
+        });
+        reelVideo.addEventListener('play', showReelState);
+        reelVideo.addEventListener('pause', showReelState);
+        // Autoplay can start before this script attaches its listeners.
+        showReelState();
+        reelVideo.addEventListener('loadedmetadata', showReelDuration);
+        if (reelVideo.readyState >= HTMLMediaElement.HAVE_METADATA) {
+            showReelDuration();
+        }
+        reelVideo.addEventListener('timeupdate', () => {
+            const fraction = reelVideo.currentTime / reelVideo.duration || 0;
+            reelProgress.value = fraction * 1000;
+            reelProgress.style.setProperty('--progress', `${fraction * 100}%`);
+        });
+        reelProgress.addEventListener('input', () => {
+            if (reelVideo.duration) {
+                reelVideo.currentTime = (reelProgress.value / 1000) * reelVideo.duration;
+            }
+        });
+        reelMute.addEventListener('click', () => {
+            reelVideo.muted = !reelVideo.muted;
+        });
+        reelVideo.addEventListener('volumechange', () => {
+            reelMute.setAttribute('aria-pressed', String(reelVideo.muted));
+        });
+        document.querySelector('.reel-fullscreen').addEventListener('click', () => {
+            reelVideo.requestFullscreen().catch((error) => console.error('Unable to open fullscreen.', error));
+        });
+        document.addEventListener('fullscreenchange', () => {
+            reelVideo.controls = document.fullscreenElement === reelVideo;
+        });
+
+        // Hold the reel while a popup is open so two videos never decode at once.
+        let resumeReel = false;
+        const holdReel = () => {
+            resumeReel = !reelVideo.paused;
+            if (resumeReel) {
+                reelVideo.pause();
+            }
+        };
+        document.querySelectorAll('dialog').forEach((dialog) => {
+            dialog.addEventListener('close', () => {
+                if (resumeReel) {
+                    toggleReel();
+                }
+            });
+        });
+
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        const filterProjects = (category) => {
+            filterButtons.forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+            });
+            projectCards.forEach((card) => {
+                card.hidden = category !== 'all' && card.dataset.category !== category;
+            });
+        };
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => filterProjects(button.dataset.filter));
+        });
+
+        document.querySelectorAll('[data-filter-link]').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                filterProjects(link.dataset.filterLink);
+                document.querySelector('.filters').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        const beautyDialog = document.querySelector('.beauty-dialog');
+        const beautyVideos = beautyDialog.querySelectorAll('video');
+        document.querySelector('[data-beauty-case-study]').addEventListener('click', (event) => {
+            event.preventDefault();
+            beautyVideos.forEach((video) => {
+                if (!video.src) {
+                    video.src = video.dataset.src;
+                }
+            });
+            holdReel();
+            beautyDialog.showModal();
+        });
+        beautyVideos.forEach((video) => {
+            video.addEventListener('play', () => {
+                beautyVideos.forEach((otherVideo) => {
+                    if (otherVideo !== video) {
+                        otherVideo.pause();
+                    }
                 });
             });
-            observer.disconnect();
-        }, { rootMargin: '1000px 0px' });
-        toyGalleryPredecodeObserver.observe(document.querySelector('#toy-design-section'));
+        });
+        const closeBeautyDialog = () => beautyDialog.close();
+        beautyDialog.querySelector('.dialog-close').addEventListener('click', closeBeautyDialog);
+        beautyDialog.addEventListener('close', () => {
+            beautyVideos.forEach((video) => {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            });
+        });
+        beautyDialog.addEventListener('click', (event) => {
+            if (event.target === beautyDialog) {
+                closeBeautyDialog();
+            }
+        });
 
         const imageDialog = document.querySelector('.image-dialog');
-        const enlargedImage = imageDialog.querySelector('img');
-        const enlargedVideo = imageDialog.querySelector('video');
+        const dialogImage = imageDialog.querySelector('img');
+        const dialogVideo = imageDialog.querySelector('video');
+        const dialogTechnicalArt = imageDialog.querySelector('.technical-art');
+        const closeDialog = () => imageDialog.close();
 
-        document.querySelectorAll('.clothing-image-button').forEach((button) => {
+        document.querySelectorAll('.project-image').forEach((button) => {
             button.addEventListener('click', () => {
-                const image = button.querySelector('img.is-active') || button.querySelector('img');
-                enlargedVideo.pause();
-                enlargedVideo.removeAttribute('src');
-                enlargedVideo.load();
-                enlargedVideo.hidden = true;
-                enlargedImage.hidden = false;
-                enlargedImage.src = image.dataset.fullSrc || image.src;
-                enlargedImage.alt = image.alt;
-                imageDialog.showModal();
-            });
-        });
+                const media = button.dataset.media;
+                holdReel();
+                dialogVideo.pause();
+                dialogVideo.removeAttribute('src');
+                dialogVideo.hidden = true;
+                dialogImage.hidden = false;
+                dialogTechnicalArt.hidden = true;
 
-        document.querySelectorAll('.commercial-beauty-gallery video').forEach((video) => {
-            video.addEventListener('click', () => {
-                enlargedImage.hidden = true;
-                enlargedVideo.hidden = false;
-                enlargedVideo.setAttribute('aria-label', video.getAttribute('aria-label'));
-                enlargedVideo.poster = video.poster;
-                enlargedVideo.src = video.currentSrc || video.querySelector('source').src;
-                imageDialog.showModal();
-                const playback = enlargedVideo.play();
-                if (playback) {
-                    playback.catch((error) => {
-                        console.error(`Unable to play ${enlargedVideo.getAttribute('aria-label')}.`, error);
-                    });
-                }
-            });
-        });
-
-        const apparelVideo = document.querySelector('.apparel-video');
-        if (apparelVideo) {
-            const apparelLooks = [
-                { video: 'jacket_neon_video.mp4', poster: 'poster-jacket-neon.jpg', label: 'Black and neon-green jacket video' },
-                { video: 'jacket_red_video.mp4', poster: 'poster-jacket-red.jpg', label: 'Red and white jacket video' },
-                { video: 'jacket_video_01.mp4', poster: 'poster-jacket-blue.jpg', label: 'Blue and navy jacket video' }
-            ];
-            let activeApparelLook = 0;
-            const playApparelVideo = () => {
-                const playback = apparelVideo.play();
-                if (playback) {
-                    playback.catch((error) => {
-                        console.error(`Unable to play ${apparelVideo.getAttribute('aria-label')}.`, error);
-                    });
-                }
-            };
-
-            apparelVideo.addEventListener('ended', () => {
-                activeApparelLook = (activeApparelLook + 1) % apparelLooks.length;
-                document.querySelectorAll('.apparel-image-button').forEach((button) => {
-                    const outgoingImage = button.querySelector('img.is-active');
-                    const incomingImage = button.querySelectorAll('img')[activeApparelLook];
-                    outgoingImage.classList.remove('is-active');
-                    outgoingImage.classList.add('is-leaving');
-                    outgoingImage.setAttribute('aria-hidden', 'true');
-                    incomingImage.classList.add('is-active');
-                    incomingImage.removeAttribute('aria-hidden');
-                    incomingImage.addEventListener('transitionend', () => {
-                        outgoingImage.classList.remove('is-leaving');
-                    }, { once: true });
-                });
-
-                const nextLook = apparelLooks[activeApparelLook];
-                apparelVideo.setAttribute('aria-label', nextLook.label);
-                apparelVideo.poster = nextLook.poster;
-                apparelVideo.src = nextLook.video;
-                apparelVideo.load();
-                playApparelVideo();
-            });
-
-            const apparelSectionObserver = new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting) {
-                    playApparelVideo();
-                } else {
-                    apparelVideo.pause();
-                }
-            }, { threshold: 0.5 });
-            apparelSectionObserver.observe(document.querySelector('#jacket-section'));
-        }
-
-        const deferredVideos = document.querySelectorAll('video[data-autoplay], video.apparel-video');
-        const videoPreloadObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) {
+                if (button.dataset.video) {
+                    dialogVideo.src = button.dataset.video;
+                    dialogVideo.poster = media;
+                    dialogVideo.setAttribute('aria-label', button.dataset.alt);
+                    dialogImage.hidden = true;
+                    dialogVideo.hidden = false;
+                } else if (media === 'tools') {
+                    dialogImage.hidden = true;
+                    dialogTechnicalArt.hidden = false;
+                    imageDialog.showModal();
                     return;
+                } else {
+                    dialogImage.src = media;
+                    dialogImage.alt = button.dataset.alt;
                 }
 
-                entry.target.preload = 'auto';
-                entry.target.load();
-                observer.unobserve(entry.target);
-            });
-        }, { rootMargin: '200px 0px' });
-        deferredVideos.forEach((video) => {
-            videoPreloadObserver.observe(video);
-        });
-
-        const autoplayObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                const video = entry.target;
-                if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-                    const playback = video.play();
+                imageDialog.showModal();
+                if (!dialogVideo.hidden) {
+                    const playback = dialogVideo.play();
                     if (playback) {
                         playback.catch((error) => {
-                            console.error(`Unable to play ${video.getAttribute('aria-label')}.`, error);
+                            console.error(`Unable to play ${button.dataset.alt}.`, error);
                         });
                     }
-                } else {
-                    video.pause();
                 }
             });
-        }, { threshold: [0, 0.25] });
-        document.querySelectorAll('video[data-autoplay], video.intro-video').forEach((video) => {
-            autoplayObserver.observe(video);
         });
 
-        imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => {
-            imageDialog.close();
-        });
-
+        imageDialog.querySelector('.dialog-close').addEventListener('click', closeDialog);
         imageDialog.addEventListener('close', () => {
-            enlargedVideo.pause();
-            enlargedVideo.removeAttribute('src');
-            enlargedVideo.load();
-            enlargedVideo.hidden = true;
-            enlargedImage.hidden = false;
+            dialogVideo.pause();
+            dialogVideo.removeAttribute('src');
+            dialogVideo.load();
+            dialogVideo.hidden = true;
+            dialogImage.hidden = false;
+            dialogTechnicalArt.hidden = true;
+            dialogImage.removeAttribute('src');
         });
-
         imageDialog.addEventListener('click', (event) => {
             if (event.target === imageDialog) {
-                imageDialog.close();
+                closeDialog();
             }
         });
 
-        const introSection = document.querySelector('.intro-section');
-        let fadeFrame = null;
-        const updateIntroFade = () => {
-            if (fadeFrame !== null) {
-                return;
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && imageDialog.open) {
+                closeDialog();
             }
-
-            fadeFrame = requestAnimationFrame(() => {
-                const sectionTop = introSection.getBoundingClientRect().top;
-                const sectionHeight = introSection.offsetHeight;
-                const fadeProgress = Math.min(1, Math.max(0, -sectionTop / sectionHeight));
-                const fadeOpacity = 0.35 + fadeProgress * 0.65;
-                introSection.style.setProperty('--intro-fade', fadeOpacity);
-                fadeFrame = null;
-            });
-        };
-
-        window.addEventListener('scroll', updateIntroFade, { passive: true });
-        window.addEventListener('resize', updateIntroFade);
-        updateIntroFade();
-
-        const pageIndicators = document.querySelectorAll('.page-indicator');
-        const sectionObserver = new IntersectionObserver((entries) => {
-            const currentSection = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
-
-            if (!currentSection) {
-                return;
-            }
-
-            pageIndicators.forEach((indicator) => {
-                if (indicator.hash === `#${currentSection.target.id}`) {
-                    indicator.setAttribute('aria-current', 'page');
-                } else {
-                    indicator.removeAttribute('aria-current');
-                }
-            });
-        }, { threshold: [0.5, 0.75, 1] });
-
-        document.querySelectorAll('.page-section').forEach((section) => {
-            sectionObserver.observe(section);
         });
     </script>
 </body>
