@@ -8,11 +8,9 @@ applyCaseStudyScale();
 window.addEventListener('resize', applyCaseStudyScale, { passive: true });
 
 document.querySelectorAll('video').forEach((video) => {
-    video.addEventListener('play', () => {
-        document.querySelectorAll('video').forEach((otherVideo) => {
-            if (otherVideo !== video) {
-                otherVideo.pause();
-            }
-        });
+    video.muted = true;
+    video.autoplay = true;
+    video.play().catch((error) => {
+        console.error(`Unable to autoplay ${video.getAttribute('aria-label') || 'case-study video'}.`, error);
     });
 });
