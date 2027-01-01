@@ -1,6 +1,7 @@
 const applyCaseStudyScale = () => {
     const fit = Math.min(window.innerWidth / 1344, window.innerHeight / 756);
-    const scale = Math.min(3, Math.max(1, fit));
+    const boost = fit >= 1.15 && fit < 1.6 ? 1.1 : 1;
+    const scale = Math.min(3, Math.max(1, fit * boost));
     document.documentElement.style.setProperty('--ui-scale', scale.toFixed(3));
 };
 
