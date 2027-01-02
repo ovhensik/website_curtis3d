@@ -345,6 +345,10 @@ video::backdrop {
     line-height: 1.5;
 }
 
+.breakdown > section > img + p {
+    margin-top: 7px;
+}
+
 .split {
     display: grid;
     grid-template-columns: 215px minmax(0, 1fr);

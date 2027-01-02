@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0e10">
+    <meta name="description" content="Studio, a local AI video generation manager for ComfyUI workflows, metadata, scripts, and batch generation.">
+    <title>Studio — AI Video Generation Manager | David Curtis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-start">
+                <a class="back-button" href="../index.html#portfolio">← Back to Portfolio</a>
+                <div class="brand">
+                    <a class="brand-name" href="../index.html">DAVID CURTIS</a>
+                    <span class="brand-trail">Portfolio / Technical Tools / Case Study</span>
+                </div>
+            </div>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="https://www.artstation.com/davidcurtis/" target="_blank" rel="noreferrer">3D Portfolio</a>
+                <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="../David_Curtis_Resume.pdf">Resume</a>
+                <a href="../contact.html">Contact</a>
+                <span class="availability">Available for Projects</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <p class="kicker">Case Study // Technical Tools</p>
+        <h1>Studio — AI Video Generation Manager</h1>
+        <p class="subtitle">A local web app for organizing ComfyUI generation history, writing scene scripts with AI, converting them to JSON, and batch-running video generation.</p>
+
+        <dl class="meta">
+            <div><dt>Role</dt><dd>Developer</dd></div>
+            <div><dt>Focus</dt><dd>ComfyUI Integration, Metadata, Script Automation</dd></div>
+            <div><dt>Context</dt><dd>Local Production Tool</dd></div>
+            <div><dt>Deliverables</dt><dd>Web App, AI Video Generation Pipeline</dd></div>
+        </dl>
+
+        <figure>
+            <div class="hero hero--single">
+                <img class="contain" src="../studio-manager.png" alt="Studio local web app showing the generation queue, ComfyUI logs, and scene batch library">
+            </div>
+            <figcaption class="hero-caption">A local control surface for organizing, scripting, and running ComfyUI generations.</figcaption>
+        </figure>
+
+        <div class="breakdown">
+            <section>
+                <h2><span>01 //</span> Generation History</h2>
+                <img class="tile contain" src="../studio-generation-history.png" alt="Studio generation history detail showing prompt metadata and a generated automotive image" loading="lazy">
+                <p>Studio captures generation metadata from ComfyUI and presents it as a searchable local archive. Media folders, image and video filters, and expandable generation details make previous outputs easier to review and reuse.</p>
+            </section>
+            <section>
+                <h2><span>02 //</span> AI Script Library</h2>
+                <img class="tile contain" src="../studio-script-json.png" alt="JSON scene script for a Porsche 911 GT3 RS video generation sequence" loading="lazy">
+                <p>AI-assisted scene scripts are converted into structured JSON that Studio can parse. Scripts are grouped into named archives so prompts, seeds, and generation settings stay organized as reusable production assets.</p>
+            </section>
+            <section>
+                <h2><span>03 //</span> Batch Generation</h2>
+                <img class="tile contain" src="../studio-batch-generation.png" alt="Studio batch generation controls for multiple automotive video scenes" loading="lazy">
+                <p>Scene batches can be selected and sent to ComfyUI as images or videos, with prompt enhancement and per-scene controls available before the run. The queue and live logs provide a clear view of what is running, what is waiting, and what has completed.</p>
+            </section>
+            <section>
+                <h2><span>04 //</span> Automated Editing</h2>
+            </section>
+        </div>
+
+        <footer id="contact" class="site-footer">
+            <span>Interested in working together?</span>
+            <a href="https://github.com/ovhensik" target="_blank" rel="noreferrer">Get in touch on GitHub ↗</a>
+        </footer>
+    </main>
+    <script src="../case-study.js"></script>
+</body>
+</html>
