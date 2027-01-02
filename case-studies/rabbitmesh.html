@@ -54,7 +54,7 @@
             <section>
                 <h2><span>01 //</span> Image-to-Mesh Pipeline</h2>
                 <img class="tile contain" src="../rabbitmesh_01.png" alt="ComfyUI Hunyuan3D-2 workflow generating a 3D mesh from an input image" loading="lazy">
-                <p>RabbitMesh ports over ComfyUI's Hunyuan workflow which preprocesses a single image, removes its background with rembg, and generates a 3D shape with Tencent's Hunyuan3D-2 model. A post-processing pass removes floating and degenerate geometry, then reduces the mesh to a configurable face count for export.</p>
+                <p>RabbitMesh adapts code from the ComfyUI Hunyuan3D wrapper into a standalone Python application, making image-to-3D generation accessible without a running ComfyUI instance or node graph. The workflow preprocesses a single image, removes its background with rembg, and generates a 3D shape with Tencent's Hunyuan3D-2 model. A post-processing pass removes floating and degenerate geometry, then reduces the mesh to a configurable face count for export.</p>
             </section>
             <section>
                 <h2><span>02 //</span> Tunable Workflow</h2>
